@@ -10,6 +10,7 @@
         }
 
         // 2. Initialize Core Subsystems
+        if (window.initTheme) window.initTheme();
         if (window.initSpotlight) window.initSpotlight();
         if (window.initI18n) window.initI18n();
         if (window.initModals) window.initModals();

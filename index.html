@@ -4,21 +4,49 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Full Stack Developer | Backend & AI-Augmented Engineering</title>
+    <meta name="color-scheme" content="light dark">
+    <script>
+        try {
+            var s = localStorage.getItem('color-scheme');
+            if (s === 'light' || s === 'dark') {
+                document.querySelector('meta[name="color-scheme"]').content = s;
+            }
+        } catch (e) {}
+    </script>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
     <script>
         tailwind.config = {
-            darkMode: 'class',
             theme: {
                 extend: {
                     colors: {
-                        surface: '#0f0f11',
-                        surfaceMuted: '#18181b',
-                        surfaceBorder: '#27272a',
-                        textPrimary: '#fafafa',
-                        textMuted: '#a1a1aa'
+                        page: 'var(--bg-page)',
+                        surface: 'var(--surface)',
+                        surfaceMuted: 'var(--surface-muted)',
+                        surfaceSubtle: 'var(--surface-subtle)',
+                        surfaceHover: 'var(--surface-hover)',
+                        surfaceBorder: 'var(--surface-border)',
+                        borderSubtle: 'var(--border-subtle)',
+                        borderHover: 'var(--border-hover)',
+                        textPrimary: 'var(--text-primary)',
+                        textSecondary: 'var(--text-secondary)',
+                        textMuted: 'var(--text-muted)',
+                        textFaint: 'var(--text-faint)',
+                        accentCyan: 'var(--accent-cyan)',
+                        accentSky: 'var(--accent-sky)',
+                        accentSkySoft: 'var(--accent-sky-soft)',
+                        accentEmerald: 'var(--accent-emerald)',
+                        accentEmeraldSoft: 'var(--accent-emerald-soft)',
+                        accentIndigo: 'var(--accent-indigo)',
+                        accentIndigoSoft: 'var(--accent-indigo-soft)',
+                        accentAmber: 'var(--accent-amber)',
+                        btnPrimaryBg: 'var(--btn-primary-bg)',
+                        btnPrimaryBgHover: 'var(--btn-primary-bg-hover)',
+                        btnPrimaryText: 'var(--btn-primary-text)',
+                        feedbackBg: 'var(--feedback-bg)',
+                        feedbackBorder: 'var(--feedback-border)'
                     },
                     fontFamily: {
                         sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
@@ -33,59 +61,71 @@
     <!-- Custom Stylesheet -->
     <link rel="stylesheet" href="css/style.css">
 </head>
-<body class="bg-[#0b0f17] text-[#f1f5f9] font-sans antialiased selection:bg-cyan-950 selection:text-cyan-200 min-h-screen relative overflow-x-hidden">
+<body class="bg-page text-textPrimary font-sans antialiased min-h-screen relative overflow-x-hidden">
 
     <!-- Interactive Mouse Spotlight -->
-    <div id="mouse-spotlight" class="fixed pointer-events-none rounded-full w-[600px] h-[600px] bg-gradient-to-r from-sky-500/[0.07] via-indigo-500/[0.05] to-transparent blur-3xl -z-10 transition-transform duration-75 ease-out -translate-x-1/2 -translate-y-1/2 opacity-0 md:opacity-100"></div>
+    <div id="mouse-spotlight" class="fixed pointer-events-none rounded-full w-[600px] h-[600px] ambient-spotlight blur-3xl -z-10 transition-transform duration-75 ease-out -translate-x-1/2 -translate-y-1/2 opacity-0 md:opacity-100"></div>
 
     <!-- Background Ambient Glow Orbs -->
-    <div class="fixed top-[-100px] left-1/2 -translate-x-1/2 w-[900px] h-[450px] bg-gradient-to-b from-sky-500/[0.12] via-indigo-600/[0.06] to-transparent blur-[120px] pointer-events-none -z-10"></div>
-    <div class="fixed top-[45%] left-[-150px] w-[500px] h-[500px] bg-emerald-500/[0.04] blur-[140px] pointer-events-none -z-10"></div>
-    <div class="fixed bottom-[10%] right-[-100px] w-[600px] h-[600px] bg-indigo-500/[0.05] blur-[150px] pointer-events-none -z-10"></div>
+    <div class="fixed top-[-100px] left-1/2 -translate-x-1/2 w-[900px] h-[450px] ambient-orb-top blur-[120px] pointer-events-none -z-10"></div>
+    <div class="fixed top-[45%] left-[-150px] w-[500px] h-[500px] ambient-orb-left blur-[140px] pointer-events-none -z-10"></div>
+    <div class="fixed bottom-[10%] right-[-100px] w-[600px] h-[600px] ambient-orb-right blur-[150px] pointer-events-none -z-10"></div>
 
     <!-- Engineering Grid Layer -->
     <div class="fixed inset-0 tech-grid pointer-events-none -z-10"></div>
 
     <!-- Top Sticky Navigation -->
-    <header class="sticky top-0 z-40 backdrop-blur-md bg-[#0b0f17]/75 border-b border-white/[0.07] transition-all">
+    <header class="sticky top-0 z-40 backdrop-blur-md site-header transition-all">
         <div class="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
             <a href="#" class="font-mono text-sm tracking-wider font-semibold text-textPrimary flex items-center gap-2.5 group">
                 <!-- Custom Geometric Monogram Logo (THT Core) -->
-                <div class="relative w-8 h-8 rounded-lg bg-gradient-to-br from-white/10 to-white/[0.02] border border-white/15 p-1 flex items-center justify-center shadow-inner group-hover:border-cyan-400/50 group-hover:shadow-[0_0_12px_rgba(56,189,248,0.25)] transition-all duration-300">
+                <div class="relative w-8 h-8 rounded-lg logo-mark p-1 flex items-center justify-center shadow-inner transition-all duration-300">
                     <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-5 h-5">
                         <!-- Hexagonal Structural Frame -->
-                        <path d="M16 2.5L28 9.5V22.5L16 29.5L4 22.5V9.5L16 2.5Z" stroke="currentColor" stroke-width="1.6" class="text-neutral-400 group-hover:text-cyan-400 transition-colors" stroke-linejoin="round"/>
+                        <path d="M16 2.5L28 9.5V22.5L16 29.5L4 22.5V9.5L16 2.5Z" stroke="currentColor" stroke-width="1.6" class="text-textMuted group-hover:text-accentCyan transition-colors" stroke-linejoin="round"/>
                         <!-- Monogram 'T' and 'H' interwoven structure -->
-                        <path d="M10 11H22M16 11V22M11 16H21M11 13V21M21 13V21" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M10 11H22M16 11V22M11 16H21M11 13V21M21 13V21" stroke="currentColor" class="text-textPrimary" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
                         <!-- Center Core Accent Point -->
-                        <circle cx="16" cy="16" r="1.5" class="fill-cyan-400 animate-pulse"/>
+                        <circle cx="16" cy="16" r="1.5" class="fill-accentCyan animate-pulse"/>
                     </svg>
                 </div>
                 <div class="flex flex-col">
-                    <span class="text-xs font-bold tracking-widest text-white leading-none">TRI<span class="text-cyan-400">.TRAN</span></span>
-                    <span class="text-[9px] text-neutral-500 font-mono tracking-tighter leading-tight mt-0.5">DEV ARCHITECT</span>
+                    <span class="text-xs font-bold tracking-widest text-textPrimary leading-none">TRI<span class="text-accentCyan">.TRAN</span></span>
+                    <span class="text-[9px] text-textFaint font-mono tracking-tighter leading-tight mt-0.5">DEV ARCHITECT</span>
                 </div>
             </a>
 
             <!-- Desktop Nav Links -->
             <nav class="hidden md:flex items-center gap-7 text-xs font-mono uppercase tracking-wider text-textMuted">
-                <a href="#about" class="hover:text-white transition-colors" data-i18n="nav.overview">Overview</a>
-                <a href="#profile" class="hover:text-white transition-colors" data-i18n="nav.profile">About Me</a>
-                <a href="#competencies" class="hover:text-white transition-colors" data-i18n="nav.skills">Skills</a>
-                <a href="#projects" class="hover:text-white transition-colors" data-i18n="nav.projects">Projects</a>
-                <a href="#workflow" class="hover:text-white transition-colors" data-i18n="nav.philosophy">AI Philosophy</a>
-                <a href="#contact" class="hover:text-white transition-colors" data-i18n="nav.contact">Contact</a>
+                <a href="#about" class="hover:text-textPrimary transition-colors" data-i18n="nav.overview">Overview</a>
+                <a href="#profile" class="hover:text-textPrimary transition-colors" data-i18n="nav.profile">About Me</a>
+                <a href="#competencies" class="hover:text-textPrimary transition-colors" data-i18n="nav.skills">Skills</a>
+                <a href="#projects" class="hover:text-textPrimary transition-colors" data-i18n="nav.projects">Projects</a>
+                <a href="#workflow" class="hover:text-textPrimary transition-colors" data-i18n="nav.philosophy">AI Philosophy</a>
+                <a href="#contact" class="hover:text-textPrimary transition-colors" data-i18n="nav.contact">Contact</a>
             </nav>
 
-            <!-- Language Switcher & Availability CTA -->
+            <!-- Theme, Language Switcher & Availability CTA -->
             <div class="flex items-center gap-3">
-                <!-- EN / VI Switcher Button -->
-                <button onclick="toggleLanguage()" id="lang-toggle-btn" class="text-xs font-mono px-2.5 py-1.5 rounded-full border border-surfaceBorder bg-surface hover:border-neutral-500 transition-colors text-neutral-300 hover:text-white flex items-center gap-1.5" title="Switch language / Chuyển ngôn ngữ">
-                    <i data-lucide="languages" class="w-3.5 h-3.5 text-neutral-400"></i>
-                    <span id="lang-indicator" class="font-semibold text-white">EN</span>
+                <!-- Light / Dark Theme Toggle Button -->
+                <button type="button" onclick="toggleTheme()" id="theme-toggle-btn" class="w-8 h-8 rounded-full border border-surfaceBorder bg-surface hover:border-borderHover transition-colors text-textSecondary hover:text-textPrimary flex items-center justify-center" aria-label="Toggle color theme" title="Toggle theme / Đổi giao diện">
+                    <span class="theme-only-dark items-center justify-center">
+                        <i data-lucide="sun" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                        <span class="sr-only" data-i18n="theme.to_light">Switch to light theme</span>
+                    </span>
+                    <span class="theme-only-light items-center justify-center">
+                        <i data-lucide="moon" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                        <span class="sr-only" data-i18n="theme.to_dark">Switch to dark theme</span>
+                    </span>
                 </button>
 
-                <a href="#contact" class="text-xs font-mono px-3.5 py-1.5 rounded-full border border-surfaceBorder bg-surface hover:border-neutral-500 transition-colors text-neutral-300 hover:text-white flex items-center gap-1.5">
+                <!-- EN / VI Switcher Button -->
+                <button onclick="toggleLanguage()" id="lang-toggle-btn" class="text-xs font-mono px-2.5 py-1.5 rounded-full border border-surfaceBorder bg-surface hover:border-borderHover transition-colors text-textSecondary hover:text-textPrimary flex items-center gap-1.5" title="Switch language / Chuyển ngôn ngữ">
+                    <i data-lucide="languages" class="w-3.5 h-3.5 text-textMuted"></i>
+                    <span id="lang-indicator" class="font-semibold text-textPrimary">EN</span>
+                </button>
+
+                <a href="#contact" class="text-xs font-mono px-3.5 py-1.5 rounded-full border border-surfaceBorder bg-surface hover:border-borderHover transition-colors text-textSecondary hover:text-textPrimary flex items-center gap-1.5">
                     <span data-i18n="nav.hire">Hire Me</span>
                     <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
                 </a>
@@ -98,65 +138,65 @@
         <!-- 1. HERO SECTION -->
         <section id="about" class="pt-6 md:pt-12">
             <!-- Role pill -->
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-white/10 bg-white/[0.03] text-xs font-mono text-neutral-400 mb-6 backdrop-blur-sm">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-borderSubtle bg-surfaceSubtle text-xs font-mono text-textMuted mb-6 backdrop-blur-sm">
                 <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
                 <span data-i18n="hero.role">Full Stack Developer &bull; Backend Heavy</span>
             </div>
 
-            <h1 class="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-white max-w-3xl leading-[1.12]" data-i18n="hero.title">
+            <h1 class="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-textPrimary max-w-3xl leading-[1.12]" data-i18n="hero.title">
                 Architecting resilient backends. Delivering full-stack solutions with AI speed.
             </h1>
 
             <p class="mt-6 text-base sm:text-lg text-textMuted max-w-2xl leading-relaxed" data-i18n="hero.desc">
-                Specialized in distributed backend services, asynchronous job pipelines, and concurrent databases with <span class="text-white font-medium">NestJS</span> and <span class="text-white font-medium">Spring Boot</span>. Leveraging advanced AI tools (Cursor, Claude, Codex) to design and ship production-ready, full-stack systems from frontend UI to deployment.
+                Specialized in distributed backend services, asynchronous job pipelines, and concurrent databases with <span class="text-textPrimary font-medium">NestJS</span> and <span class="text-textPrimary font-medium">Spring Boot</span>. Leveraging advanced AI tools (Cursor, Claude, Codex) to design and ship production-ready, full-stack systems from frontend UI to deployment.
             </p>
 
             <!-- CTA Actions -->
             <div class="mt-8 flex flex-wrap items-center gap-4">
-                <a href="#projects" class="px-5 py-2.5 rounded-lg bg-white text-black font-medium text-sm hover:bg-neutral-200 transition-all flex items-center gap-2 shadow-sm">
+                <a href="#projects" class="px-5 py-2.5 rounded-lg bg-btnPrimaryBg text-btnPrimaryText font-medium text-sm hover:bg-btnPrimaryBgHover transition-all flex items-center gap-2 shadow-sm">
                     <span data-i18n="hero.cta_explore">Explore Featured Work</span>
                     <i data-lucide="arrow-down" class="w-4 h-4"></i>
                 </a>
 
-                <button onclick="copyEmail()" id="copy-email-btn" class="px-5 py-2.5 rounded-lg border border-surfaceBorder bg-surface hover:border-neutral-500 text-neutral-300 hover:text-white text-sm transition-all flex items-center gap-2">
+                <button onclick="copyEmail()" id="copy-email-btn" class="px-5 py-2.5 rounded-lg border border-surfaceBorder bg-surface hover:border-borderHover text-textSecondary hover:text-textPrimary text-sm transition-all flex items-center gap-2">
                     <i data-lucide="copy" class="w-4 h-4" id="copy-icon"></i>
                     <span id="copy-text" data-i18n="hero.cta_copy">Copy Email</span>
                 </button>
 
-                <a href="#contact" class="px-4 py-2.5 text-sm text-textMuted hover:text-white transition-colors underline underline-offset-4 decoration-neutral-700" data-i18n="hero.cta_contact">
+                <a href="#contact" class="px-4 py-2.5 text-sm text-textMuted hover:text-textPrimary transition-colors underline underline-offset-4 decoration-surfaceBorder" data-i18n="hero.cta_contact">
                     Get in touch
                 </a>
             </div>
 
             <!-- Quick Metrics / Key Strengths -->
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-16 pt-8 border-t border-surfaceBorder/70 font-mono">
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-16 pt-8 border-t border-borderSubtle font-mono">
                 <div>
                     <div class="text-xs text-textMuted" data-i18n="metrics.focus_label">PRIMARY FOCUS</div>
-                    <div class="text-sm font-semibold text-white mt-1" data-i18n="metrics.focus_val">Backend & Systems</div>
+                    <div class="text-sm font-semibold text-textPrimary mt-1" data-i18n="metrics.focus_val">Backend & Systems</div>
                 </div>
                 <div>
                     <div class="text-xs text-textMuted" data-i18n="metrics.engines_label">CORE ENGINES</div>
-                    <div class="text-sm font-semibold text-white mt-1">NestJS / Spring Boot</div>
+                    <div class="text-sm font-semibold text-textPrimary mt-1">NestJS / Spring Boot</div>
                 </div>
                 <div>
                     <div class="text-xs text-textMuted" data-i18n="metrics.storage_label">DATA STORAGE</div>
-                    <div class="text-sm font-semibold text-white mt-1">Postgres / Mongo / Redis</div>
+                    <div class="text-sm font-semibold text-textPrimary mt-1">Postgres / Mongo / Redis</div>
                 </div>
                 <div>
                     <div class="text-xs text-textMuted" data-i18n="metrics.velocity_label">SPEED MULTIPLIER</div>
-                    <div class="text-sm font-semibold text-white mt-1" data-i18n="metrics.velocity_val">AI-Assisted Delivery</div>
+                    <div class="text-sm font-semibold text-textPrimary mt-1" data-i18n="metrics.velocity_val">AI-Assisted Delivery</div>
                 </div>
             </div>
         </section>
 
         <!-- 1.5. ABOUT ME & EDUCATION SECTION -->
         <section id="profile" class="p-6 sm:p-8 rounded-2xl glass-panel space-y-8 relative overflow-hidden">
-            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-white/[0.08] pb-4">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-borderSubtle pb-4">
                 <div>
-                    <span class="text-xs font-mono text-neutral-400 uppercase tracking-widest" data-i18n="profile.badge">Background & Education</span>
-                    <h2 class="text-2xl font-bold tracking-tight text-white mt-1" data-i18n="profile.title">Engineering Identity</h2>
+                    <span class="text-xs font-mono text-textMuted uppercase tracking-widest" data-i18n="profile.badge">Background & Education</span>
+                    <h2 class="text-2xl font-bold tracking-tight text-textPrimary mt-1" data-i18n="profile.title">Engineering Identity</h2>
                 </div>
-                <div class="flex items-center gap-2 font-mono text-xs text-neutral-400">
+                <div class="flex items-center gap-2 font-mono text-xs text-textMuted">
                     <span class="inline-block w-2 h-2 rounded-full bg-emerald-500"></span>
                     <span data-i18n="profile.status">Ready for Engagements</span>
                 </div>
@@ -170,7 +210,7 @@
                         <div class="absolute -inset-1 rounded-2xl bg-gradient-to-tr from-sky-500/20 via-indigo-500/20 to-emerald-500/20 blur opacity-60 group-hover:opacity-100 transition duration-500"></div>
                         
                         <!-- Avatar Container -->
-                        <div class="relative w-36 h-36 sm:w-44 sm:h-44 rounded-2xl overflow-hidden border border-white/10 bg-slate-900/80 flex items-center justify-center shadow-xl">
+                        <div class="relative w-36 h-36 sm:w-44 sm:h-44 rounded-2xl overflow-hidden border border-borderSubtle bg-surfaceMuted flex items-center justify-center shadow-xl">
                             <!-- Profile photo -->
                             <img src="assets/avatar.jpg" 
                                  alt="Trần Hữu Trí Avatar" 
@@ -183,14 +223,14 @@
                     </div>
 
                     <div class="space-y-1">
-                        <h3 class="text-lg font-bold text-white tracking-tight">Trần Hữu Trí</h3>
-                        <p class="text-xs font-mono text-neutral-400" data-i18n="profile.subtitle">Full Stack Software Engineer</p>
-                        <p class="text-xs text-neutral-500 font-mono">tranhuutri2311@gmail.com</p>
+                        <h3 class="text-lg font-bold text-textPrimary tracking-tight">Trần Hữu Trí</h3>
+                        <p class="text-xs font-mono text-textMuted" data-i18n="profile.subtitle">Full Stack Software Engineer</p>
+                        <p class="text-xs text-textFaint font-mono">tranhuutri2311@gmail.com</p>
                     </div>
 
                     <div class="flex flex-wrap gap-2 pt-1 justify-center sm:justify-start">
-                        <span class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-white/[0.04] border border-white/10 text-neutral-300">Hanoi, Vietnam</span>
-                        <span class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-white/[0.04] border border-white/10 text-neutral-300">GMT+7</span>
+                        <span class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-surfaceSubtle border border-borderSubtle text-textSecondary">Hanoi, Vietnam</span>
+                        <span class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-surfaceSubtle border border-borderSubtle text-textSecondary">GMT+7</span>
                     </div>
                 </div>
 
@@ -198,7 +238,7 @@
                 <div class="md:col-span-8 space-y-6">
                     <!-- Bio Description -->
                     <div class="space-y-3">
-                        <div class="text-xs font-mono uppercase tracking-wider text-neutral-400 font-semibold" data-i18n="profile.bio_heading">About Me</div>
+                        <div class="text-xs font-mono uppercase tracking-wider text-textMuted font-semibold" data-i18n="profile.bio_heading">About Me</div>
                         <p class="text-sm text-textMuted leading-relaxed" data-i18n="profile.bio_text">
                             I am a software engineer with a strong foundation in backend development, distributed job systems, and ACID database modeling. Embracing the AI paradigm shift, I combine deep system architecture intuition with AI-assisted engineering tools to build high-performance, full-stack systems with rapid execution and uncompromising reliability.
                         </p>
@@ -206,14 +246,14 @@
 
                     <!-- Education Block -->
                     <div class="space-y-3 pt-2">
-                        <div class="text-xs font-mono uppercase tracking-wider text-neutral-400 font-semibold" data-i18n="profile.edu_heading">Education & Academic Foundation</div>
+                        <div class="text-xs font-mono uppercase tracking-wider text-textMuted font-semibold" data-i18n="profile.edu_heading">Education & Academic Foundation</div>
                         
-                        <div class="p-4 rounded-xl border border-white/[0.08] bg-white/[0.02] space-y-2 hover:border-white/20 transition-colors">
+                        <div class="p-4 rounded-xl border border-borderSubtle bg-surfaceSubtle space-y-2 hover:border-borderHover transition-colors">
                             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
-                                <div class="font-semibold text-white text-sm" data-i18n="profile.edu_degree">Bachelor of Information Technology / Software Engineering</div>
-                                <span class="text-xs font-mono text-neutral-400" data-i18n="profile.edu_period">Graduated</span>
+                                <div class="font-semibold text-textPrimary text-sm" data-i18n="profile.edu_degree">Bachelor of Information Technology / Software Engineering</div>
+                                <span class="text-xs font-mono text-textMuted" data-i18n="profile.edu_period">Graduated</span>
                             </div>
-                            <div class="text-xs text-neutral-300 font-medium" data-i18n="profile.edu_school">University / College of Information Technology</div>
+                            <div class="text-xs text-textSecondary font-medium" data-i18n="profile.edu_school">University / College of Information Technology</div>
                             <p class="text-xs text-textMuted leading-relaxed" data-i18n="profile.edu_desc">
                                 Rigorous coursework in Data Structures & Algorithms, Object-Oriented Design (OOP), Relational Database Management Systems, Network Protocols, and Software Engineering Methodologies.
                             </p>
@@ -222,17 +262,17 @@
 
                     <!-- Quick Highlights Badges -->
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
-                        <div class="p-3 rounded-lg border border-white/[0.08] bg-white/[0.02]">
-                            <div class="text-[11px] font-mono text-neutral-400" data-i18n="profile.h1_label">CORE STRENGTH</div>
-                            <div class="text-xs font-semibold text-white mt-0.5" data-i18n="profile.h1_val">Backend Concurrency & Queues</div>
+                        <div class="p-3 rounded-lg border border-borderSubtle bg-surfaceSubtle">
+                            <div class="text-[11px] font-mono text-textMuted" data-i18n="profile.h1_label">CORE STRENGTH</div>
+                            <div class="text-xs font-semibold text-textPrimary mt-0.5" data-i18n="profile.h1_val">Backend Concurrency & Queues</div>
                         </div>
-                        <div class="p-3 rounded-lg border border-white/[0.08] bg-white/[0.02]">
-                            <div class="text-[11px] font-mono text-neutral-400" data-i18n="profile.h2_label">AI WORKFLOW</div>
-                            <div class="text-xs font-semibold text-white mt-0.5">Cursor &bull; Claude &bull; Codex</div>
+                        <div class="p-3 rounded-lg border border-borderSubtle bg-surfaceSubtle">
+                            <div class="text-[11px] font-mono text-textMuted" data-i18n="profile.h2_label">AI WORKFLOW</div>
+                            <div class="text-xs font-semibold text-textPrimary mt-0.5">Cursor &bull; Claude &bull; Codex</div>
                         </div>
-                        <div class="p-3 rounded-lg border border-white/[0.08] bg-white/[0.02]">
-                            <div class="text-[11px] font-mono text-neutral-400" data-i18n="profile.h3_label">ENGINEERING ETHOS</div>
-                            <div class="text-xs font-semibold text-white mt-0.5" data-i18n="profile.h3_val">Clean Code &bull; Speed &bull; Pragmatism</div>
+                        <div class="p-3 rounded-lg border border-borderSubtle bg-surfaceSubtle">
+                            <div class="text-[11px] font-mono text-textMuted" data-i18n="profile.h3_label">ENGINEERING ETHOS</div>
+                            <div class="text-xs font-semibold text-textPrimary mt-0.5" data-i18n="profile.h3_val">Clean Code &bull; Speed &bull; Pragmatism</div>
                         </div>
                     </div>
                 </div>
@@ -241,10 +281,10 @@
 
         <!-- 2. CORE COMPETENCIES -->
         <section id="competencies" class="space-y-8">
-            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-white/[0.08] pb-4">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-borderSubtle pb-4">
                 <div>
-                    <span class="text-xs font-mono text-neutral-400 uppercase tracking-widest" data-i18n="skills.badge">Capabilities</span>
-                    <h2 class="text-2xl font-bold tracking-tight text-white mt-1" data-i18n="skills.title">Technical Stack & Toolkit</h2>
+                    <span class="text-xs font-mono text-textMuted uppercase tracking-widest" data-i18n="skills.badge">Capabilities</span>
+                    <h2 class="text-2xl font-bold tracking-tight text-textPrimary mt-1" data-i18n="skills.title">Technical Stack & Toolkit</h2>
                 </div>
                 <p class="text-xs font-mono text-textMuted" data-i18n="skills.subtitle">Clean Architecture &bull; Async Pipelines &bull; Agile Delivery</p>
             </div>
@@ -253,14 +293,14 @@
                 <!-- Card 1: Backend Foundation -->
                 <div class="p-6 rounded-xl glass-panel flex flex-col justify-between">
                     <div>
-                        <div class="w-10 h-10 rounded-lg bg-white/[0.05] border border-white/10 flex items-center justify-center text-sky-400 mb-5">
+                        <div class="w-10 h-10 rounded-lg bg-surfaceSubtle border border-borderSubtle flex items-center justify-center text-accentSky mb-5">
                             <i data-lucide="server" class="w-5 h-5"></i>
                         </div>
-                        <h3 class="font-semibold text-white text-base" data-i18n="skills.c1_title">Backend & Architecture</h3>
+                        <h3 class="font-semibold text-textPrimary text-base" data-i18n="skills.c1_title">Backend & Architecture</h3>
                         <p class="text-xs text-textMuted mt-2 leading-relaxed" data-i18n="skills.c1_desc">
                             Engineering resilient, secure, and scalable APIs based on microservices and extensible monolithic patterns.
                         </p>
-                        <div class="mt-5 space-y-2 text-xs font-mono text-neutral-300">
+                        <div class="mt-5 space-y-2 text-xs font-mono text-textSecondary">
                             <div class="flex items-center gap-2">
                                 <span class="w-1 h-1 rounded-full bg-neutral-400"></span>
                                 <span>NestJS (TypeScript), Node.js</span>
@@ -279,24 +319,24 @@
                             </div>
                         </div>
                     </div>
-                    <div class="mt-6 pt-4 border-t border-white/[0.08] flex flex-wrap gap-1.5">
-                        <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-white/[0.04] text-neutral-400">REST</span>
-                        <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-white/[0.04] text-neutral-400">AWS S3</span>
-                        <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-white/[0.04] text-neutral-400">JWT Auth</span>
+                    <div class="mt-6 pt-4 border-t border-borderSubtle flex flex-wrap gap-1.5">
+                        <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-surfaceSubtle text-textMuted">REST</span>
+                        <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-surfaceSubtle text-textMuted">AWS S3</span>
+                        <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-surfaceSubtle text-textMuted">JWT Auth</span>
                     </div>
                 </div>
 
                 <!-- Card 2: Databases & Infra -->
                 <div class="p-6 rounded-xl glass-panel flex flex-col justify-between">
                     <div>
-                        <div class="w-10 h-10 rounded-lg bg-white/[0.05] border border-white/10 flex items-center justify-center text-emerald-400 mb-5">
+                        <div class="w-10 h-10 rounded-lg bg-surfaceSubtle border border-borderSubtle flex items-center justify-center text-accentEmerald mb-5">
                             <i data-lucide="database" class="w-5 h-5"></i>
                         </div>
-                        <h3 class="font-semibold text-white text-base" data-i18n="skills.c2_title">Databases & Caching</h3>
+                        <h3 class="font-semibold text-textPrimary text-base" data-i18n="skills.c2_title">Databases & Caching</h3>
                         <p class="text-xs text-textMuted mt-2 leading-relaxed" data-i18n="skills.c2_desc">
                             Designing normalized relational schemas, unstructured document stores, and in-memory cache strategies.
                         </p>
-                        <div class="mt-5 space-y-2 text-xs font-mono text-neutral-300">
+                        <div class="mt-5 space-y-2 text-xs font-mono text-textSecondary">
                             <div class="flex items-center gap-2">
                                 <span class="w-1 h-1 rounded-full bg-neutral-400"></span>
                                 <span>PostgreSQL (Relational, ACID)</span>
@@ -315,24 +355,24 @@
                             </div>
                         </div>
                     </div>
-                    <div class="mt-6 pt-4 border-t border-white/[0.08] flex flex-wrap gap-1.5">
-                        <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-white/[0.04] text-neutral-400">Indexing</span>
-                        <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-white/[0.04] text-neutral-400">Transactions</span>
-                        <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-white/[0.04] text-neutral-400">Data Integrity</span>
+                    <div class="mt-6 pt-4 border-t border-borderSubtle flex flex-wrap gap-1.5">
+                        <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-surfaceSubtle text-textMuted">Indexing</span>
+                        <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-surfaceSubtle text-textMuted">Transactions</span>
+                        <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-surfaceSubtle text-textMuted">Data Integrity</span>
                     </div>
                 </div>
 
                 <!-- Card 3: Frontend & AI-Augmented Delivery -->
                 <div class="p-6 rounded-xl glass-panel flex flex-col justify-between">
                     <div>
-                        <div class="w-10 h-10 rounded-lg bg-white/[0.05] border border-white/10 flex items-center justify-center text-indigo-400 mb-5">
+                        <div class="w-10 h-10 rounded-lg bg-surfaceSubtle border border-borderSubtle flex items-center justify-center text-accentIndigo mb-5">
                             <i data-lucide="sparkles" class="w-5 h-5"></i>
                         </div>
-                        <h3 class="font-semibold text-white text-base" data-i18n="skills.c3_title">Client & AI Velocity</h3>
+                        <h3 class="font-semibold text-textPrimary text-base" data-i18n="skills.c3_title">Client & AI Velocity</h3>
                         <p class="text-xs text-textMuted mt-2 leading-relaxed" data-i18n="skills.c3_desc">
                             Crafting slick frontends and pairing with state-of-the-art AI developer tooling to rapidly deliver complete software solutions.
                         </p>
-                        <div class="mt-5 space-y-2 text-xs font-mono text-neutral-300">
+                        <div class="mt-5 space-y-2 text-xs font-mono text-textSecondary">
                             <div class="flex items-center gap-2">
                                 <span class="w-1 h-1 rounded-full bg-neutral-400"></span>
                                 <span>React, Next.js, Tailwind CSS</span>
@@ -351,10 +391,10 @@
                             </div>
                         </div>
                     </div>
-                    <div class="mt-6 pt-4 border-t border-white/[0.08] flex flex-wrap gap-1.5">
-                        <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-white/[0.04] text-neutral-400">Prompt Eng</span>
-                        <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-white/[0.04] text-neutral-400">Responsive UI</span>
-                        <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-white/[0.04] text-neutral-400">Rapid Ship</span>
+                    <div class="mt-6 pt-4 border-t border-borderSubtle flex flex-wrap gap-1.5">
+                        <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-surfaceSubtle text-textMuted">Prompt Eng</span>
+                        <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-surfaceSubtle text-textMuted">Responsive UI</span>
+                        <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-surfaceSubtle text-textMuted">Rapid Ship</span>
                     </div>
                 </div>
             </div>
@@ -362,16 +402,16 @@
 
         <!-- 3. FEATURED PROJECTS -->
         <section id="projects" class="space-y-8">
-            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-white/[0.08] pb-4">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-borderSubtle pb-4">
                 <div>
-                    <span class="text-xs font-mono text-neutral-400 uppercase tracking-widest" data-i18n="proj.badge">Selected Works</span>
-                    <h2 class="text-2xl font-bold tracking-tight text-white mt-1" data-i18n="proj.title">Featured Case Studies</h2>
+                    <span class="text-xs font-mono text-textMuted uppercase tracking-widest" data-i18n="proj.badge">Selected Works</span>
+                    <h2 class="text-2xl font-bold tracking-tight text-textPrimary mt-1" data-i18n="proj.title">Featured Case Studies</h2>
                 </div>
                 <!-- Filter Pills -->
                 <div class="flex items-center gap-2 font-mono text-xs" id="project-filters">
-                    <button onclick="filterProjects('all')" class="filter-btn active px-3 py-1 rounded bg-white text-slate-900 font-medium transition-all" data-category="all" data-i18n="proj.filter_all">All (3)</button>
-                    <button onclick="filterProjects('backend')" class="filter-btn px-3 py-1 rounded bg-white/[0.05] border border-white/10 text-neutral-400 hover:text-white transition-all" data-category="backend" data-i18n="proj.filter_ent">Enterprise</button>
-                    <button onclick="filterProjects('fullstack')" class="filter-btn px-3 py-1 rounded bg-white/[0.05] border border-white/10 text-neutral-400 hover:text-white transition-all" data-category="fullstack" data-i18n="proj.filter_fs">Full Stack & App</button>
+                    <button onclick="filterProjects('all')" class="filter-btn active px-3 py-1 rounded font-medium transition-all" aria-pressed="true" data-category="all" data-i18n="proj.filter_all">All (3)</button>
+                    <button onclick="filterProjects('backend')" class="filter-btn px-3 py-1 rounded transition-all" aria-pressed="false" data-category="backend" data-i18n="proj.filter_ent">Enterprise</button>
+                    <button onclick="filterProjects('fullstack')" class="filter-btn px-3 py-1 rounded transition-all" aria-pressed="false" data-category="fullstack" data-i18n="proj.filter_fs">Full Stack & App</button>
                 </div>
             </div>
 
@@ -382,71 +422,71 @@
                     <div class="flex flex-col lg:flex-row lg:items-stretch justify-between gap-6">
                         <div class="space-y-4 max-w-2xl">
                             <div class="flex items-center gap-3">
-                                <span class="px-2.5 py-0.5 rounded text-[11px] font-mono bg-sky-500/10 text-sky-300 border border-sky-500/20" data-i18n="p1.badge">Production Enterprise</span>
-                                <span class="text-xs font-mono text-neutral-400" data-i18n="p1.sub">Microservices Platform</span>
+                                <span class="px-2.5 py-0.5 rounded text-[11px] font-mono badge-sky" data-i18n="p1.badge">Production Enterprise</span>
+                                <span class="text-xs font-mono text-textMuted" data-i18n="p1.sub">Microservices Platform</span>
                             </div>
 
                             <div class="flex flex-wrap items-center gap-3">
-                                <h3 class="text-xl sm:text-2xl font-bold text-white group-hover:text-sky-200 transition-colors" data-i18n="p1.title">
+                                <h3 class="text-xl sm:text-2xl font-bold text-textPrimary group-hover:text-accentSky transition-colors" data-i18n="p1.title">
                                     Huyhoangjsc Enterprise Platform (HRM & Real-time Chat)
                                 </h3>
-                                <a href="https://home.huyhoangjsc.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-mono bg-white/[0.05] border border-white/10 text-neutral-300 hover:text-white hover:border-sky-400/50 transition-colors">
+                                <a href="https://home.huyhoangjsc.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-mono bg-surfaceSubtle border border-borderSubtle text-textSecondary hover:text-textPrimary hover:border-accentSky transition-colors">
                                     <span>home.huyhoangjsc.com</span>
                                     <i data-lucide="external-link" class="w-3 h-3"></i>
                                 </a>
                             </div>
 
                             <p class="text-sm text-textMuted leading-relaxed" data-i18n="p1.desc">
-                                Contributed to the development and scaling of an enterprise digital governance and internal collaboration platform built on a microservices ecosystem with <span class="text-neutral-200">NestJS</span> and <span class="text-neutral-200">React (TypeScript)</span>. The system clearly decouples two key functional engines: heavy-computation Human Resource Management (HRM) and ultra-low-latency real-time chat.
+                                Contributed to the development and scaling of an enterprise digital governance and internal collaboration platform built on a microservices ecosystem with <span class="text-textPrimary">NestJS</span> and <span class="text-textPrimary">React (TypeScript)</span>. The system clearly decouples two key functional engines: heavy-computation Human Resource Management (HRM) and ultra-low-latency real-time chat.
                             </p>
 
                             <!-- Key Technical Highlights -->
                             <div class="space-y-2 pt-2">
-                                <div class="text-xs font-mono text-neutral-400 font-semibold uppercase tracking-wider" data-i18n="p1.arch_title">Key Contributions & Architecture:</div>
+                                <div class="text-xs font-mono text-textMuted font-semibold uppercase tracking-wider" data-i18n="p1.arch_title">Key Contributions & Architecture:</div>
                                 <ul class="text-xs text-textMuted space-y-1.5 list-disc list-inside">
-                                    <li data-i18n="p1.arch_1"><span class="text-neutral-200 font-medium">HRM Engine:</span> Configured <span class="text-neutral-200">BullMQ + Redis</span> distributed queues to handle intensive background jobs (timesheet payroll calculations, batch report generation) without blocking the primary event loop; guaranteed ACID transactions in <span class="text-neutral-200">PostgreSQL</span>.</li>
-                                    <li data-i18n="p1.arch_2"><span class="text-neutral-200 font-medium">Real-time Chat Service:</span> Engineered instant cross-department messaging with WebSocket connections; optimized chat history storage and flexible schemas in <span class="text-neutral-200">MongoDB</span>.</li>
-                                    <li data-i18n="p1.arch_3"><span class="text-neutral-200 font-medium">Media & Storage:</span> Integrated <span class="text-neutral-200">AWS S3 Pre-signed URLs</span> for high-speed direct document/attachment uploads, eliminating unnecessary bandwidth overhead on backend servers.</li>
-                                    <li data-i18n="p1.arch_4">Constructed a unified, responsive enterprise operations console using <span class="text-neutral-200">React & TypeScript</span>.</li>
+                                    <li data-i18n="p1.arch_1"><span class="text-textPrimary font-medium">HRM Engine:</span> Configured <span class="text-textPrimary">BullMQ + Redis</span> distributed queues to handle intensive background jobs (timesheet payroll calculations, batch report generation) without blocking the primary event loop; guaranteed ACID transactions in <span class="text-textPrimary">PostgreSQL</span>.</li>
+                                    <li data-i18n="p1.arch_2"><span class="text-textPrimary font-medium">Real-time Chat Service:</span> Engineered instant cross-department messaging with WebSocket connections; optimized chat history storage and flexible schemas in <span class="text-textPrimary">MongoDB</span>.</li>
+                                    <li data-i18n="p1.arch_3"><span class="text-textPrimary font-medium">Media & Storage:</span> Integrated <span class="text-textPrimary">AWS S3 Pre-signed URLs</span> for high-speed direct document/attachment uploads, eliminating unnecessary bandwidth overhead on backend servers.</li>
+                                    <li data-i18n="p1.arch_4">Constructed a unified, responsive enterprise operations console using <span class="text-textPrimary">React & TypeScript</span>.</li>
                                 </ul>
                             </div>
 
                             <!-- Tech Stack Pills -->
                             <div class="flex flex-wrap gap-2 pt-3">
-                                <span class="px-2 py-1 rounded bg-surfaceMuted border border-surfaceBorder text-xs font-mono text-neutral-300">NestJS</span>
-                                <span class="px-2 py-1 rounded bg-surfaceMuted border border-surfaceBorder text-xs font-mono text-neutral-300">React</span>
-                                <span class="px-2 py-1 rounded bg-surfaceMuted border border-surfaceBorder text-xs font-mono text-neutral-300">TypeScript</span>
-                                <span class="px-2 py-1 rounded bg-surfaceMuted border border-surfaceBorder text-xs font-mono text-neutral-300">PostgreSQL (HRM)</span>
-                                <span class="px-2 py-1 rounded bg-surfaceMuted border border-surfaceBorder text-xs font-mono text-neutral-300">MongoDB (Chat)</span>
-                                <span class="px-2 py-1 rounded bg-surfaceMuted border border-surfaceBorder text-xs font-mono text-neutral-300">BullMQ & Redis</span>
-                                <span class="px-2 py-1 rounded bg-surfaceMuted border border-surfaceBorder text-xs font-mono text-neutral-300">WebSockets</span>
-                                <span class="px-2 py-1 rounded bg-surfaceMuted border border-surfaceBorder text-xs font-mono text-neutral-300">AWS S3</span>
+                                <span class="px-2 py-1 rounded bg-surfaceMuted border border-surfaceBorder text-xs font-mono text-textSecondary">NestJS</span>
+                                <span class="px-2 py-1 rounded bg-surfaceMuted border border-surfaceBorder text-xs font-mono text-textSecondary">React</span>
+                                <span class="px-2 py-1 rounded bg-surfaceMuted border border-surfaceBorder text-xs font-mono text-textSecondary">TypeScript</span>
+                                <span class="px-2 py-1 rounded bg-surfaceMuted border border-surfaceBorder text-xs font-mono text-textSecondary">PostgreSQL (HRM)</span>
+                                <span class="px-2 py-1 rounded bg-surfaceMuted border border-surfaceBorder text-xs font-mono text-textSecondary">MongoDB (Chat)</span>
+                                <span class="px-2 py-1 rounded bg-surfaceMuted border border-surfaceBorder text-xs font-mono text-textSecondary">BullMQ & Redis</span>
+                                <span class="px-2 py-1 rounded bg-surfaceMuted border border-surfaceBorder text-xs font-mono text-textSecondary">WebSockets</span>
+                                <span class="px-2 py-1 rounded bg-surfaceMuted border border-surfaceBorder text-xs font-mono text-textSecondary">AWS S3</span>
                             </div>
                         </div>
 
                         <!-- Sidebar Action & Brand Logo -->
                         <div class="lg:w-64 w-full flex-shrink-0 flex flex-col justify-between gap-4">
                             <!-- Dual-Engine Flow Diagram -->
-                            <div class="bg-surfaceMuted/50 border border-surfaceBorder/60 p-4 rounded-lg flex flex-col justify-between">
+                            <div class="bg-surfaceMuted border border-surfaceBorder p-4 rounded-lg flex flex-col justify-between">
                                 <div class="font-mono text-xs space-y-3">
-                                    <div class="text-neutral-400 font-semibold border-b border-surfaceBorder/60 pb-2">DUAL-ENGINE FLOW</div>
-                                    <div class="text-[11px] text-neutral-400 space-y-1">
+                                    <div class="text-textMuted font-semibold border-b border-surfaceBorder pb-2">DUAL-ENGINE FLOW</div>
+                                    <div class="text-[11px] text-textMuted space-y-1">
                                         <div class="p-1.5 rounded bg-surface border border-surfaceBorder text-center">React Client</div>
-                                        <div class="text-center text-neutral-600">↓ REST / WebSocket</div>
+                                        <div class="text-center text-textFaint">↓ REST / WebSocket</div>
                                         <div class="p-1.5 rounded bg-surface border border-surfaceBorder text-center">NestJS Gateway</div>
                                         <div class="grid grid-cols-2 gap-1 text-[10px] text-center pt-1">
                                             <div class="p-1 rounded bg-surface border border-surfaceBorder">
-                                                <div class="text-white font-semibold">HRM Module</div>
-                                                <div class="text-neutral-400">BullMQ + PG</div>
+                                                <div class="text-textPrimary font-semibold">HRM Module</div>
+                                                <div class="text-textMuted">BullMQ + PG</div>
                                             </div>
                                             <div class="p-1 rounded bg-surface border border-surfaceBorder">
-                                                <div class="text-white font-semibold">Chat Module</div>
-                                                <div class="text-neutral-400">Real-time + Mongo</div>
+                                                <div class="text-textPrimary font-semibold">Chat Module</div>
+                                                <div class="text-textMuted">Real-time + Mongo</div>
                                             </div>
                                         </div>
                                     </div>
                                 </div>
-                                <button onclick="openModal('project1')" class="mt-4 w-full py-2 rounded bg-surface border border-surfaceBorder hover:border-neutral-400 text-xs font-mono text-neutral-300 hover:text-white transition-all flex items-center justify-center gap-1.5">
+                                <button onclick="openModal('project1')" class="mt-4 w-full py-2 rounded bg-surface border border-surfaceBorder hover:border-borderHover text-xs font-mono text-textSecondary hover:text-textPrimary transition-all flex items-center justify-center gap-1.5">
                                     <span data-i18n="p.inspect_btn">Inspect Details</span>
                                     <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
                                 </button>
@@ -465,15 +505,15 @@
                     <div class="flex flex-col lg:flex-row lg:items-stretch justify-between gap-6">
                         <div class="space-y-4 max-w-2xl">
                             <div class="flex items-center gap-3">
-                                <span class="px-2.5 py-0.5 rounded text-[11px] font-mono bg-emerald-500/10 text-emerald-300 border border-emerald-500/20" data-i18n="p2.badge">Personal Fintech System</span>
-                                <span class="text-xs font-mono text-neutral-400">Android &bull; Spring Boot &bull; React</span>
+                                <span class="px-2.5 py-0.5 rounded text-[11px] font-mono badge-emerald" data-i18n="p2.badge">Personal Fintech System</span>
+                                <span class="text-xs font-mono text-textMuted">Android &bull; Spring Boot &bull; React</span>
                             </div>
 
                             <div class="flex flex-wrap items-center gap-3">
-                                <h3 class="text-xl sm:text-2xl font-bold text-white group-hover:text-emerald-200 transition-colors" data-i18n="p2.title">
+                                <h3 class="text-xl sm:text-2xl font-bold text-textPrimary group-hover:text-accentEmerald transition-colors" data-i18n="p2.title">
                                     MoneyMate — Real-time Bank Transaction Tracker via OS Notifications
                                 </h3>
-                                <a href="https://moneymate.hostless.site/about" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-mono bg-white/[0.05] border border-white/10 text-neutral-300 hover:text-white hover:border-emerald-400/50 transition-colors">
+                                <a href="https://moneymate.hostless.site/about" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-mono bg-surfaceSubtle border border-borderSubtle text-textSecondary hover:text-textPrimary hover:border-accentEmerald transition-colors">
                                     <span>moneymate.hostless.site/about</span>
                                     <i data-lucide="external-link" class="w-3 h-3"></i>
                                 </a>
@@ -485,39 +525,39 @@
 
                             <!-- Key Technical Highlights -->
                             <div class="space-y-2 pt-2">
-                                <div class="text-xs font-mono text-neutral-400 font-semibold uppercase tracking-wider" data-i18n="p2.arch_title">Key Contributions & Architecture:</div>
+                                <div class="text-xs font-mono text-textMuted font-semibold uppercase tracking-wider" data-i18n="p2.arch_title">Key Contributions & Architecture:</div>
                                 <ul class="text-xs text-textMuted space-y-1.5 list-disc list-inside">
-                                    <li data-i18n="p2.arch_1">Engineered a persistent <span class="text-neutral-200">Android NotificationListenerService</span> running 24/7 (Doze-resistant) to extract balance mutation amounts, source accounts, and transaction descriptions.</li>
-                                    <li data-i18n="p2.arch_2">Constructed a robust backend using <span class="text-neutral-200">Spring Boot & PostgreSQL</span> equipped with JWT authentication and idempotent transaction recording.</li>
-                                    <li data-i18n="p2.arch_3">Built an intuitive web analytics suite with <span class="text-neutral-200">React</span> to visualize net worth, monthly income/expenses, and automated budget categorizations.</li>
+                                    <li data-i18n="p2.arch_1">Engineered a persistent <span class="text-textPrimary">Android NotificationListenerService</span> running 24/7 (Doze-resistant) to extract balance mutation amounts, source accounts, and transaction descriptions.</li>
+                                    <li data-i18n="p2.arch_2">Constructed a robust backend using <span class="text-textPrimary">Spring Boot & PostgreSQL</span> equipped with JWT authentication and idempotent transaction recording.</li>
+                                    <li data-i18n="p2.arch_3">Built an intuitive web analytics suite with <span class="text-textPrimary">React</span> to visualize net worth, monthly income/expenses, and automated budget categorizations.</li>
                                 </ul>
                             </div>
 
                             <!-- Tech Stack Pills -->
                             <div class="flex flex-wrap gap-2 pt-3">
-                                <span class="px-2 py-1 rounded bg-surfaceMuted border border-surfaceBorder text-xs font-mono text-neutral-300">Java</span>
-                                <span class="px-2 py-1 rounded bg-surfaceMuted border border-surfaceBorder text-xs font-mono text-neutral-300">Spring Boot</span>
-                                <span class="px-2 py-1 rounded bg-surfaceMuted border border-surfaceBorder text-xs font-mono text-neutral-300">Android Native</span>
-                                <span class="px-2 py-1 rounded bg-surfaceMuted border border-surfaceBorder text-xs font-mono text-neutral-300">React</span>
-                                <span class="px-2 py-1 rounded bg-surfaceMuted border border-surfaceBorder text-xs font-mono text-neutral-300">PostgreSQL</span>
+                                <span class="px-2 py-1 rounded bg-surfaceMuted border border-surfaceBorder text-xs font-mono text-textSecondary">Java</span>
+                                <span class="px-2 py-1 rounded bg-surfaceMuted border border-surfaceBorder text-xs font-mono text-textSecondary">Spring Boot</span>
+                                <span class="px-2 py-1 rounded bg-surfaceMuted border border-surfaceBorder text-xs font-mono text-textSecondary">Android Native</span>
+                                <span class="px-2 py-1 rounded bg-surfaceMuted border border-surfaceBorder text-xs font-mono text-textSecondary">React</span>
+                                <span class="px-2 py-1 rounded bg-surfaceMuted border border-surfaceBorder text-xs font-mono text-textSecondary">PostgreSQL</span>
                             </div>
                         </div>
 
                         <!-- Sidebar Action & Brand Logo -->
                         <div class="lg:w-64 w-full flex-shrink-0 flex flex-col justify-between gap-4">
                             <!-- Data Pipeline Box -->
-                            <div class="bg-surfaceMuted/50 border border-surfaceBorder/60 p-4 rounded-lg flex flex-col justify-between">
+                            <div class="bg-surfaceMuted border border-surfaceBorder p-4 rounded-lg flex flex-col justify-between">
                                 <div class="font-mono text-xs space-y-3">
-                                    <div class="text-neutral-400 font-semibold border-b border-surfaceBorder/60 pb-2">DATA PIPELINE</div>
-                                    <div class="text-[11px] text-neutral-400 space-y-1">
+                                    <div class="text-textMuted font-semibold border-b border-surfaceBorder pb-2">DATA PIPELINE</div>
+                                    <div class="text-[11px] text-textMuted space-y-1">
                                         <div class="p-1.5 rounded bg-surface border border-surfaceBorder text-center">Bank Push Notification</div>
-                                        <div class="text-center text-neutral-600">↓ Android Service (Regex)</div>
+                                        <div class="text-center text-textFaint">↓ Android Service (Regex)</div>
                                         <div class="p-1.5 rounded bg-surface border border-surfaceBorder text-center">Spring Boot API</div>
-                                        <div class="text-center text-neutral-600">↓ Ledger Store</div>
+                                        <div class="text-center text-textFaint">↓ Ledger Store</div>
                                         <div class="p-1.5 rounded bg-surface border border-surfaceBorder text-center">PostgreSQL + React UI</div>
                                     </div>
                                 </div>
-                                <button onclick="openModal('project2')" class="mt-4 w-full py-2 rounded bg-surface border border-surfaceBorder hover:border-neutral-400 text-xs font-mono text-neutral-300 hover:text-white transition-all flex items-center justify-center gap-1.5">
+                                <button onclick="openModal('project2')" class="mt-4 w-full py-2 rounded bg-surface border border-surfaceBorder hover:border-borderHover text-xs font-mono text-textSecondary hover:text-textPrimary transition-all flex items-center justify-center gap-1.5">
                                     <span data-i18n="p.inspect_btn">Inspect Details</span>
                                     <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
                                 </button>
@@ -536,15 +576,15 @@
                     <div class="flex flex-col lg:flex-row lg:items-stretch justify-between gap-6">
                         <div class="space-y-4 max-w-2xl">
                             <div class="flex items-center gap-3">
-                                <span class="px-2.5 py-0.5 rounded text-[11px] font-mono bg-indigo-500/10 text-indigo-300 border border-indigo-500/20" data-i18n="p3.badge">Client Delivery</span>
-                                <span class="text-xs font-mono text-neutral-400" data-i18n="p3.sub">Corporate Web Platform &bull; Static Engine</span>
+                                <span class="px-2.5 py-0.5 rounded text-[11px] font-mono badge-indigo" data-i18n="p3.badge">Client Delivery</span>
+                                <span class="text-xs font-mono text-textMuted" data-i18n="p3.sub">Corporate Web Platform &bull; Static Engine</span>
                             </div>
 
                             <div class="flex flex-wrap items-center gap-3">
-                                <h3 class="text-xl sm:text-2xl font-bold text-white group-hover:text-indigo-200 transition-colors" data-i18n="p3.title">
+                                <h3 class="text-xl sm:text-2xl font-bold text-textPrimary group-hover:text-accentIndigo transition-colors" data-i18n="p3.title">
                                     Viphenix Global Technical Solutions — High-Performance Corporate Portal
                                 </h3>
-                                <a href="https://viphenix-tech.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-mono bg-white/[0.05] border border-white/10 text-neutral-300 hover:text-white hover:border-indigo-400/50 transition-colors">
+                                <a href="https://viphenix-tech.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-mono bg-surfaceSubtle border border-borderSubtle text-textSecondary hover:text-textPrimary hover:border-accentIndigo transition-colors">
                                     <span>viphenix-tech.com</span>
                                     <i data-lucide="external-link" class="w-3 h-3"></i>
                                 </a>
@@ -556,39 +596,39 @@
 
                             <!-- Key Technical Highlights -->
                             <div class="space-y-2 pt-2">
-                                <div class="text-xs font-mono text-neutral-400 font-semibold uppercase tracking-wider" data-i18n="p3.arch_title">Key Contributions & Architecture:</div>
+                                <div class="text-xs font-mono text-textMuted font-semibold uppercase tracking-wider" data-i18n="p3.arch_title">Key Contributions & Architecture:</div>
                                 <ul class="text-xs text-textMuted space-y-1.5 list-disc list-inside">
-                                    <li data-i18n="p3.arch_1"><span class="text-neutral-200 font-medium">Static Site Architecture:</span> Implemented <span class="text-neutral-200">Astro</span> to generate pre-rendered static HTML with near-zero runtime JavaScript, attaining Google PageSpeed scores above 95+.</li>
-                                    <li data-i18n="p3.arch_2"><span class="text-neutral-200 font-medium">Lightweight Internationalization:</span> Built a native Vanilla JS language switcher mechanism without bloated external libraries.</li>
-                                    <li data-i18n="p3.arch_3"><span class="text-neutral-200 font-medium">Enterprise Technical SEO:</span> Standardized structured data via <span class="text-neutral-200">JSON-LD</span>, canonical tags, automated sitemap.xml, and social media OpenGraph definitions.</li>
-                                    <li data-i18n="p3.arch_4"><span class="text-neutral-200 font-medium">Automated CI/CD Pipeline:</span> Configured continuous deployment with <span class="text-neutral-200">Netlify Build & Global CDN Edge</span> for distributed caching and sub-second global response.</li>
+                                    <li data-i18n="p3.arch_1"><span class="text-textPrimary font-medium">Static Site Architecture:</span> Implemented <span class="text-textPrimary">Astro</span> to generate pre-rendered static HTML with near-zero runtime JavaScript, attaining Google PageSpeed scores above 95+.</li>
+                                    <li data-i18n="p3.arch_2"><span class="text-textPrimary font-medium">Lightweight Internationalization:</span> Built a native Vanilla JS language switcher mechanism without bloated external libraries.</li>
+                                    <li data-i18n="p3.arch_3"><span class="text-textPrimary font-medium">Enterprise Technical SEO:</span> Standardized structured data via <span class="text-textPrimary">JSON-LD</span>, canonical tags, automated sitemap.xml, and social media OpenGraph definitions.</li>
+                                    <li data-i18n="p3.arch_4"><span class="text-textPrimary font-medium">Automated CI/CD Pipeline:</span> Configured continuous deployment with <span class="text-textPrimary">Netlify Build & Global CDN Edge</span> for distributed caching and sub-second global response.</li>
                                 </ul>
                             </div>
 
                             <!-- Tech Stack Pills -->
                             <div class="flex flex-wrap gap-2 pt-3">
-                                <span class="px-2 py-1 rounded bg-surfaceMuted border border-surfaceBorder text-xs font-mono text-neutral-300">Astro</span>
-                                <span class="px-2 py-1 rounded bg-surfaceMuted border border-surfaceBorder text-xs font-mono text-neutral-300">Vanilla JavaScript</span>
-                                <span class="px-2 py-1 rounded bg-surfaceMuted border border-surfaceBorder text-xs font-mono text-neutral-300">CSS3 / Responsive</span>
-                                <span class="px-2 py-1 rounded bg-surfaceMuted border border-surfaceBorder text-xs font-mono text-neutral-300">JSON-LD / SEO</span>
-                                <span class="px-2 py-1 rounded bg-surfaceMuted border border-surfaceBorder text-xs font-mono text-neutral-300">Netlify CI/CD</span>
+                                <span class="px-2 py-1 rounded bg-surfaceMuted border border-surfaceBorder text-xs font-mono text-textSecondary">Astro</span>
+                                <span class="px-2 py-1 rounded bg-surfaceMuted border border-surfaceBorder text-xs font-mono text-textSecondary">Vanilla JavaScript</span>
+                                <span class="px-2 py-1 rounded bg-surfaceMuted border border-surfaceBorder text-xs font-mono text-textSecondary">CSS3 / Responsive</span>
+                                <span class="px-2 py-1 rounded bg-surfaceMuted border border-surfaceBorder text-xs font-mono text-textSecondary">JSON-LD / SEO</span>
+                                <span class="px-2 py-1 rounded bg-surfaceMuted border border-surfaceBorder text-xs font-mono text-textSecondary">Netlify CI/CD</span>
                             </div>
                         </div>
 
                         <!-- Sidebar Action & Brand Logo -->
                         <div class="lg:w-64 w-full flex-shrink-0 flex flex-col justify-between gap-4">
                             <!-- Performance Metrics Box -->
-                            <div class="bg-surfaceMuted/50 border border-surfaceBorder/60 p-4 rounded-lg flex flex-col justify-between">
+                            <div class="bg-surfaceMuted border border-surfaceBorder p-4 rounded-lg flex flex-col justify-between">
                                 <div class="font-mono text-xs space-y-3">
-                                    <div class="text-neutral-400 font-semibold border-b border-surfaceBorder/60 pb-2" data-i18n="p3.metrics_title">PERFORMANCE METRICS</div>
-                                    <div class="text-[11px] text-neutral-400 space-y-2">
-                                        <div class="flex justify-between"><span data-i18n="p3.m_arch">Architecture:</span> <span class="text-white">Static / Astro</span></div>
-                                        <div class="flex justify-between"><span data-i18n="p3.m_score">PageSpeed Score:</span> <span class="text-emerald-400 font-semibold">98 / 100</span></div>
-                                        <div class="flex justify-between"><span data-i18n="p3.m_edge">CDN Edge:</span> <span class="text-white">Netlify Global</span></div>
-                                        <div class="flex justify-between"><span data-i18n="p3.m_seo">SEO Engine:</span> <span class="text-white">Structured JSON-LD</span></div>
+                                    <div class="text-textMuted font-semibold border-b border-surfaceBorder pb-2" data-i18n="p3.metrics_title">PERFORMANCE METRICS</div>
+                                    <div class="text-[11px] text-textMuted space-y-2">
+                                        <div class="flex justify-between"><span data-i18n="p3.m_arch">Architecture:</span> <span class="text-textPrimary">Static / Astro</span></div>
+                                        <div class="flex justify-between"><span data-i18n="p3.m_score">PageSpeed Score:</span> <span class="text-accentEmerald font-semibold">98 / 100</span></div>
+                                        <div class="flex justify-between"><span data-i18n="p3.m_edge">CDN Edge:</span> <span class="text-textPrimary">Netlify Global</span></div>
+                                        <div class="flex justify-between"><span data-i18n="p3.m_seo">SEO Engine:</span> <span class="text-textPrimary">Structured JSON-LD</span></div>
                                     </div>
                                 </div>
-                                <button onclick="openModal('project3')" class="mt-4 w-full py-2 rounded bg-surface border border-surfaceBorder hover:border-neutral-400 text-xs font-mono text-neutral-300 hover:text-white transition-all flex items-center justify-center gap-1.5">
+                                <button onclick="openModal('project3')" class="mt-4 w-full py-2 rounded bg-surface border border-surfaceBorder hover:border-borderHover text-xs font-mono text-textSecondary hover:text-textPrimary transition-all flex items-center justify-center gap-1.5">
                                     <span data-i18n="p.inspect_btn">Inspect Details</span>
                                     <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
                                 </button>
@@ -608,30 +648,30 @@
         <!-- 4. ENGINEERING WORKFLOW & AI PHILOSOPHY -->
         <section id="workflow" class="p-8 sm:p-10 rounded-2xl glass-panel relative overflow-hidden">
             <div class="max-w-2xl space-y-4">
-                <span class="text-xs font-mono text-neutral-400 uppercase tracking-widest" data-i18n="wf.badge">Philosophy & Approach</span>
-                <h2 class="text-2xl font-bold tracking-tight text-white" data-i18n="wf.title">
+                <span class="text-xs font-mono text-textMuted uppercase tracking-widest" data-i18n="wf.badge">Philosophy & Approach</span>
+                <h2 class="text-2xl font-bold tracking-tight text-textPrimary" data-i18n="wf.title">
                     The Modern Full-Stack Engineer: Backend Depth Meets AI Velocity
                 </h2>
                 <p class="text-sm text-textMuted leading-relaxed" data-i18n="wf.desc">
-                    I treat AI as a powerful <strong class="text-white font-medium">force multiplier</strong> rather than a black-box replacement for core software engineering principles:
+                    I treat AI as a powerful <strong class="text-textPrimary font-medium">force multiplier</strong> rather than a black-box replacement for core software engineering principles:
                 </p>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 text-xs font-mono">
-                    <div class="p-4 rounded-lg bg-white/[0.03] border border-white/[0.08]">
-                        <div class="text-white font-semibold flex items-center gap-2 mb-1">
-                            <i data-lucide="shield-check" class="w-4 h-4 text-emerald-400"></i>
+                    <div class="p-4 rounded-lg bg-surfaceSubtle border border-borderSubtle">
+                        <div class="text-textPrimary font-semibold flex items-center gap-2 mb-1">
+                            <i data-lucide="shield-check" class="w-4 h-4 text-accentEmerald"></i>
                             <span data-i18n="wf.card1_title">Backend Depth Controls Quality</span>
                         </div>
-                        <p class="text-neutral-400 font-sans mt-2" data-i18n="wf.card1_desc">
+                        <p class="text-textMuted font-sans mt-2" data-i18n="wf.card1_desc">
                             Deep intuition in concurrency, database isolation, distributed locks, and idempotency guarantees high reliability and prevents insidious AI-generated bugs.
                         </p>
                     </div>
 
-                    <div class="p-4 rounded-lg bg-white/[0.03] border border-white/[0.08]">
-                        <div class="text-white font-semibold flex items-center gap-2 mb-1">
-                            <i data-lucide="zap" class="w-4 h-4 text-amber-400"></i>
+                    <div class="p-4 rounded-lg bg-surfaceSubtle border border-borderSubtle">
+                        <div class="text-textPrimary font-semibold flex items-center gap-2 mb-1">
+                            <i data-lucide="zap" class="w-4 h-4 text-accentAmber"></i>
                             <span data-i18n="wf.card2_title">AI Unlocks Full-Stack Speed</span>
                         </div>
-                        <p class="text-neutral-400 font-sans mt-2" data-i18n="wf.card2_desc">
+                        <p class="text-textMuted font-sans mt-2" data-i18n="wf.card2_desc">
                             Leveraging Cursor, Codex, and Claude to swiftly generate interactive UI components, boilerplate scaffolding, and automated unit test suites — effectively turning me into a one-person delivery team.
                         </p>
                     </div>
@@ -640,10 +680,10 @@
         </section>
 
         <!-- 5. CONTACT & FOOTER -->
-        <section id="contact" class="space-y-10 border-t border-white/[0.08] pt-16">
+        <section id="contact" class="space-y-10 border-t border-borderSubtle pt-16">
             <div class="max-w-xl space-y-3">
-                <span class="text-xs font-mono text-neutral-500 uppercase tracking-widest" data-i18n="contact.badge">Let's Connect</span>
-                <h2 class="text-3xl font-bold tracking-tight text-white" data-i18n="contact.title">Ready for High-Impact Projects</h2>
+                <span class="text-xs font-mono text-textFaint uppercase tracking-widest" data-i18n="contact.badge">Let's Connect</span>
+                <h2 class="text-3xl font-bold tracking-tight text-textPrimary" data-i18n="contact.title">Ready for High-Impact Projects</h2>
                 <p class="text-sm text-textMuted" data-i18n="contact.desc">
                     Open for Full-time roles (Vietnam) or high-impact Remote / Outsource / Freelance software engagements globally.
                 </p>
@@ -654,23 +694,23 @@
                 <!-- Form -->
                 <form id="contact-form" onsubmit="handleContactSubmit(event)" class="md:col-span-3 space-y-4">
                     <div>
-                        <label class="block text-xs font-mono text-neutral-400 mb-1" data-i18n="form.name_label">YOUR NAME</label>
-                        <input type="text" id="sender-name" name="name" required placeholder="John Doe" class="w-full px-4 py-2.5 rounded-lg bg-surface border border-surfaceBorder text-sm text-white placeholder-neutral-600 focus:outline-none focus:border-neutral-400 transition-colors">
+                        <label class="block text-xs font-mono text-textMuted mb-1" data-i18n="form.name_label">YOUR NAME</label>
+                        <input type="text" id="sender-name" name="name" required placeholder="John Doe" class="w-full px-4 py-2.5 rounded-lg bg-surface border border-surfaceBorder text-sm text-textPrimary placeholder-textFaint focus:outline-none focus:border-borderHover transition-colors">
                     </div>
                     <div>
-                        <label class="block text-xs font-mono text-neutral-400 mb-1" data-i18n="form.email_label">EMAIL ADDRESS</label>
-                        <input type="email" id="sender-email" name="email" required placeholder="name@company.com" class="w-full px-4 py-2.5 rounded-lg bg-surface border border-surfaceBorder text-sm text-white placeholder-neutral-600 focus:outline-none focus:border-neutral-400 transition-colors">
+                        <label class="block text-xs font-mono text-textMuted mb-1" data-i18n="form.email_label">EMAIL ADDRESS</label>
+                        <input type="email" id="sender-email" name="email" required placeholder="name@company.com" class="w-full px-4 py-2.5 rounded-lg bg-surface border border-surfaceBorder text-sm text-textPrimary placeholder-textFaint focus:outline-none focus:border-borderHover transition-colors">
                     </div>
                     <div>
-                        <label class="block text-xs font-mono text-neutral-400 mb-1" data-i18n="form.details_label">PROJECT OR OPPORTUNITY DETAILS</label>
-                        <textarea id="sender-message" name="message" rows="4" required placeholder="Tell me about your tech stack, timeline, or position..." class="w-full px-4 py-2.5 rounded-lg bg-surface border border-surfaceBorder text-sm text-white placeholder-neutral-600 focus:outline-none focus:border-neutral-400 transition-colors"></textarea>
+                        <label class="block text-xs font-mono text-textMuted mb-1" data-i18n="form.details_label">PROJECT OR OPPORTUNITY DETAILS</label>
+                        <textarea id="sender-message" name="message" rows="4" required placeholder="Tell me about your tech stack, timeline, or position..." class="w-full px-4 py-2.5 rounded-lg bg-surface border border-surfaceBorder text-sm text-textPrimary placeholder-textFaint focus:outline-none focus:border-borderHover transition-colors"></textarea>
                     </div>
 
-                    <button type="submit" id="submit-btn" class="w-full py-3 rounded-lg bg-white text-black font-medium text-sm hover:bg-neutral-200 transition-all flex items-center justify-center gap-2">
+                    <button type="submit" id="submit-btn" class="w-full py-3 rounded-lg bg-btnPrimaryBg text-btnPrimaryText font-medium text-sm hover:bg-btnPrimaryBgHover transition-all flex items-center justify-center gap-2">
                         <span data-i18n="form.send_btn">Send Message</span>
                         <i data-lucide="send" class="w-4 h-4"></i>
                     </button>
-                    <div id="form-feedback" class="text-xs font-mono text-emerald-400 hidden text-center p-3 rounded-lg bg-emerald-950/40 border border-emerald-800" data-i18n="form.feedback">
+                    <div id="form-feedback" class="text-xs font-mono text-accentEmerald hidden text-center p-3 rounded-lg bg-feedbackBg border border-feedbackBorder" data-i18n="form.feedback">
                         Message sent successfully to tranhuutri2311@gmail.com!
                     </div>
                 </form>
@@ -679,19 +719,19 @@
                 <div class="md:col-span-2 space-y-6 flex flex-col justify-between">
                     <div class="space-y-4 font-mono text-xs">
                         <div class="p-4 rounded-lg bg-surface border border-surfaceBorder space-y-1">
-                            <div class="text-neutral-500" data-i18n="info.email_label">DIRECT EMAIL</div>
-                            <div class="text-white font-medium select-all">tranhuutri2311@gmail.com</div>
+                            <div class="text-textFaint" data-i18n="info.email_label">DIRECT EMAIL</div>
+                            <div class="text-textPrimary font-medium select-all">tranhuutri2311@gmail.com</div>
                         </div>
 
                         <div class="p-4 rounded-lg bg-surface border border-surfaceBorder space-y-1">
-                            <div class="text-neutral-500" data-i18n="info.loc_label">LOCATION & TIMEZONE</div>
-                            <div class="text-white font-medium" data-i18n="info.loc_val">Hanoi, Vietnam (GMT+7)</div>
-                            <div class="text-neutral-400 text-[11px]" data-i18n="info.loc_sub">Available for global asynchronous collaboration</div>
+                            <div class="text-textFaint" data-i18n="info.loc_label">LOCATION & TIMEZONE</div>
+                            <div class="text-textPrimary font-medium" data-i18n="info.loc_val">Hanoi, Vietnam (GMT+7)</div>
+                            <div class="text-textMuted text-[11px]" data-i18n="info.loc_sub">Available for global asynchronous collaboration</div>
                         </div>
 
                         <div class="p-4 rounded-lg bg-surface border border-surfaceBorder space-y-1">
-                            <div class="text-neutral-500" data-i18n="info.avail_label">AVAILABILITY</div>
-                            <div class="text-emerald-400 font-medium flex items-center gap-1.5">
+                            <div class="text-textFaint" data-i18n="info.avail_label">AVAILABILITY</div>
+                            <div class="text-accentEmerald font-medium flex items-center gap-1.5">
                                 <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
                                 <span data-i18n="info.avail_val">Open for new engagements</span>
                             </div>
@@ -701,30 +741,30 @@
                     <!-- External Profiles -->
                     <div class="flex items-center gap-3 relative">
                         <!-- GitHub -->
-                        <a href="https://github.com/tranhuutri2311-a11y" target="_blank" rel="noopener noreferrer" class="p-2.5 rounded-lg border border-surfaceBorder bg-surface hover:border-neutral-400 text-neutral-400 hover:text-white transition-all flex items-center justify-center group" title="GitHub: tranhuutri2311-a11y">
+                        <a href="https://github.com/tranhuutri2311-a11y" target="_blank" rel="noopener noreferrer" class="p-2.5 rounded-lg border border-surfaceBorder bg-surface hover:border-borderHover text-textMuted hover:text-textPrimary transition-all flex items-center justify-center group" title="GitHub: tranhuutri2311-a11y">
                             <svg class="w-4 h-4 fill-current transition-transform duration-200 group-hover:scale-110" viewBox="0 0 24 24" aria-hidden="true">
                                 <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
                             </svg>
                         </a>
                         <!-- LinkedIn -->
-                        <a href="https://www.linkedin.com/in/h%E1%BB%AFu-tr%C3%AD-tr%E1%BA%A7n-4563872b6/" target="_blank" rel="noopener noreferrer" class="p-2.5 rounded-lg border border-surfaceBorder bg-surface hover:border-neutral-400 text-neutral-400 hover:text-white transition-all flex items-center justify-center group" title="LinkedIn: Hữu Trí Trần">
+                        <a href="https://www.linkedin.com/in/h%E1%BB%AFu-tr%C3%AD-tr%E1%BA%A7n-4563872b6/" target="_blank" rel="noopener noreferrer" class="p-2.5 rounded-lg border border-surfaceBorder bg-surface hover:border-borderHover text-textMuted hover:text-textPrimary transition-all flex items-center justify-center group" title="LinkedIn: Hữu Trí Trần">
                             <svg class="w-4 h-4 fill-current transition-transform duration-200 group-hover:scale-110" viewBox="0 0 24 24" aria-hidden="true">
                                 <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9v8.37H9.2V10.9H6.46M7.83 6.45a1.65 1.65 0 1 0 0 3.3 1.65 1.65 0 0 0 0-3.3z"/>
                             </svg>
                         </a>
                         <!-- Direct Email (Copy & Compose in Web) -->
                         <div class="relative">
-                            <button type="button" onclick="openDirectEmail(event)" class="p-2.5 rounded-lg border border-surfaceBorder bg-surface hover:border-neutral-400 text-neutral-400 hover:text-white transition-all flex items-center justify-center group" title="Click để gửi email / sao chép: tranhuutri2311@gmail.com">
+                            <button type="button" onclick="openDirectEmail(event)" class="p-2.5 rounded-lg border border-surfaceBorder bg-surface hover:border-borderHover text-textMuted hover:text-textPrimary transition-all flex items-center justify-center group" title="Click để gửi email / sao chép: tranhuutri2311@gmail.com">
                                 <i data-lucide="mail" class="w-4 h-4 transition-transform duration-200 group-hover:scale-110"></i>
                             </button>
-                            <span id="email-tooltip" class="absolute -top-9 right-0 px-2.5 py-1 rounded bg-[#09090b] border border-surfaceBorder text-[11px] font-mono text-cyan-400 opacity-0 pointer-events-none transition-all duration-200 whitespace-nowrap shadow-2xl z-20"></span>
+                            <span id="email-tooltip" class="absolute -top-9 right-0 px-2.5 py-1 rounded bg-[var(--tooltip-bg)] border border-surfaceBorder text-[11px] font-mono text-[var(--tooltip-text)] opacity-0 pointer-events-none transition-all duration-200 whitespace-nowrap shadow-2xl z-20"></span>
                         </div>
                     </div>
                 </div>
             </div>
 
             <!-- Footer copyright -->
-            <div class="pt-10 border-t border-surfaceBorder/60 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-neutral-500">
+            <div class="pt-10 border-t border-surfaceBorder flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-textFaint">
                 <p>&copy; 2026 TRI.TRAN (THT) — All rights reserved.</p>
                 <p data-i18n="footer.sub">Built with Tailwind CSS &amp; Clean Architecture Mindset.</p>
             </div>
@@ -733,14 +773,14 @@
     </main>
 
     <!-- CASE STUDY MODAL -->
-    <div id="modal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden items-center justify-center p-4">
-        <div class="bg-[#0f0f11] border border-surfaceBorder max-w-3xl w-full rounded-2xl p-6 sm:p-8 space-y-6 max-h-[90vh] overflow-y-auto">
+    <div id="modal" class="fixed inset-0 z-50 bg-[var(--modal-backdrop)] backdrop-blur-sm hidden items-center justify-center p-4">
+        <div class="bg-surface border border-surfaceBorder max-w-3xl w-full rounded-2xl p-6 sm:p-8 space-y-6 max-h-[90vh] overflow-y-auto shadow-2xl">
             <div class="flex items-start justify-between border-b border-surfaceBorder pb-4">
                 <div>
-                    <span id="modal-tag" class="text-xs font-mono text-neutral-400"></span>
-                    <h3 id="modal-title" class="text-xl font-bold text-white mt-1"></h3>
+                    <span id="modal-tag" class="text-xs font-mono text-textMuted"></span>
+                    <h3 id="modal-title" class="text-xl font-bold text-textPrimary mt-1"></h3>
                 </div>
-                <button onclick="closeModal()" class="p-1 rounded text-neutral-400 hover:text-white transition-colors">
+                <button onclick="closeModal()" class="p-1 rounded text-textMuted hover:text-textPrimary transition-colors">
                     <i data-lucide="x" class="w-5 h-5"></i>
                 </button>
             </div>
@@ -750,7 +790,7 @@
             </div>
 
             <div class="pt-4 border-t border-surfaceBorder flex justify-end">
-                <button onclick="closeModal()" id="modal-close-btn" class="px-4 py-2 rounded-lg bg-surfaceMuted border border-surfaceBorder text-xs font-mono text-white hover:bg-neutral-800 transition-all">
+                <button onclick="closeModal()" id="modal-close-btn" class="px-4 py-2 rounded-lg bg-surfaceMuted border border-surfaceBorder text-xs font-mono text-textPrimary hover:bg-surfaceHover transition-all">
                     Close Details
                 </button>
             </div>
@@ -761,16 +801,16 @@
     <div id="image-modal" onclick="closeImageModal()" class="fixed inset-0 z-[60] bg-black/90 backdrop-blur-md hidden items-center justify-center p-4 sm:p-8 transition-opacity duration-200">
         <div class="relative max-w-5xl w-full flex flex-col items-center" onclick="event.stopPropagation()">
             <!-- Close button -->
-            <button type="button" onclick="closeImageModal()" class="absolute -top-11 right-0 sm:right-2 px-3 py-1.5 rounded-full bg-surfaceMuted border border-surfaceBorder text-neutral-300 hover:text-white hover:border-neutral-400 transition-colors flex items-center gap-1.5 text-xs font-mono shadow-lg" title="Close preview (Esc)">
+            <button type="button" onclick="closeImageModal()" class="absolute -top-11 right-0 sm:right-2 px-3 py-1.5 rounded-full bg-zinc-900/90 border border-zinc-700 text-zinc-200 hover:text-white hover:border-zinc-400 transition-colors flex items-center gap-1.5 text-xs font-mono shadow-lg" title="Close preview (Esc)">
                 <i data-lucide="x" class="w-4 h-4"></i>
                 <span>Close</span>
             </button>
             <!-- Image Container -->
-            <div class="w-full max-h-[82vh] overflow-hidden rounded-xl border border-surfaceBorder bg-[#09090b] shadow-2xl flex items-center justify-center">
+            <div class="w-full max-h-[82vh] overflow-hidden rounded-xl border border-zinc-800 bg-[#09090b] shadow-2xl flex items-center justify-center">
                 <img id="lightbox-img" src="" alt="Full Preview" class="w-full h-auto max-h-[82vh] object-contain">
             </div>
             <!-- Caption -->
-            <div id="lightbox-caption" class="mt-3 text-xs font-mono text-neutral-400 text-center"></div>
+            <div id="lightbox-caption" class="mt-3 text-xs font-mono text-zinc-300 text-center"></div>
         </div>
     </div>
 
@@ -779,6 +819,7 @@
     <script src="js/data/i18n.js"></script>
     <script src="js/data/projects.js"></script>
     <!-- 2. Feature & Interaction Modules -->
+    <script src="js/modules/theme.js"></script>
     <script src="js/modules/spotlight.js"></script>
     <script src="js/modules/i18n.js"></script>
     <script src="js/modules/modal.js"></script>

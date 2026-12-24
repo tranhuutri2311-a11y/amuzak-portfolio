@@ -1,40 +1,225 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
 
-/* Subtle Custom Scrollbar */
-::-webkit-scrollbar {
-    width: 6px;
+:root {
+    color-scheme: light dark;
+
+    --bg-page: light-dark(#f8fafc, #0b0f17);
+    --bg-header: light-dark(rgba(255, 255, 255, 0.82), rgba(11, 15, 23, 0.75));
+    --border-header: light-dark(rgba(15, 23, 42, 0.08), rgba(255, 255, 255, 0.07));
+    --surface: light-dark(#ffffff, #0f0f11);
+    --surface-muted: light-dark(#f1f5f9, #18181b);
+    --surface-subtle: light-dark(rgba(15, 23, 42, 0.035), rgba(255, 255, 255, 0.04));
+    --surface-hover: light-dark(#e2e8f0, #27272a);
+    --tooltip-bg: light-dark(#0f172a, #09090b);
+    --tooltip-text: light-dark(#7dd3fc, #22d3ee);
+    --surface-border: light-dark(#cbd5e1, #27272a);
+    --border-subtle: light-dark(#e2e8f0, rgba(255, 255, 255, 0.08));
+    --border-hover: light-dark(#64748b, #737373);
+    --text-primary: light-dark(#0f172a, #fafafa);
+    --text-secondary: light-dark(#334155, #d4d4d8);
+    --text-muted: light-dark(#475569, #a1a1aa);
+    --text-faint: light-dark(#64748b, #71717a);
+    --btn-primary-bg: light-dark(#0f172a, #ffffff);
+    --btn-primary-bg-hover: light-dark(#1e293b, #e5e5e5);
+    --btn-primary-text: light-dark(#ffffff, #09090b);
+    --accent-cyan: light-dark(#0284c7, #22d3ee);
+    --accent-sky: light-dark(#0369a1, #38bdf8);
+    --accent-sky-soft: light-dark(#0369a1, #7dd3fc);
+    --accent-sky-bg: light-dark(rgba(2, 132, 199, 0.09), rgba(14, 165, 233, 0.1));
+    --accent-sky-border: light-dark(rgba(2, 132, 199, 0.25), rgba(14, 165, 233, 0.2));
+    --accent-emerald: light-dark(#047857, #34d399);
+    --accent-emerald-soft: light-dark(#047857, #6ee7b7);
+    --accent-emerald-bg: light-dark(rgba(5, 150, 105, 0.09), rgba(16, 185, 129, 0.1));
+    --accent-emerald-border: light-dark(rgba(5, 150, 105, 0.25), rgba(16, 185, 129, 0.2));
+    --feedback-bg: light-dark(#ecfdf5, rgba(2, 44, 34, 0.4));
+    --feedback-border: light-dark(#a7f3d0, #065f46);
+    --accent-indigo: light-dark(#4338ca, #818cf8);
+    --accent-indigo-soft: light-dark(#4338ca, #a5b4fc);
+    --accent-indigo-bg: light-dark(rgba(79, 70, 229, 0.09), rgba(99, 102, 241, 0.1));
+    --accent-indigo-border: light-dark(rgba(79, 70, 229, 0.25), rgba(99, 102, 241, 0.2));
+    --accent-amber: light-dark(#b45309, #fbbf24);
+    --grid-line: light-dark(rgba(15, 23, 42, 0.055), rgba(255, 255, 255, 0.035));
+    --glass-bg: light-dark(rgba(255, 255, 255, 0.82), rgba(16, 22, 34, 0.65));
+    --glass-border: light-dark(rgba(15, 23, 42, 0.09), rgba(255, 255, 255, 0.08));
+    --glass-border-hover: light-dark(rgba(14, 165, 233, 0.35), rgba(255, 255, 255, 0.2));
+    --glass-shadow: light-dark(rgba(15, 23, 42, 0.07), transparent);
+    --glass-shadow-hover: light-dark(rgba(15, 23, 42, 0.12), rgba(0, 0, 0, 0.5));
+    --glass-glow-hover: light-dark(rgba(14, 165, 233, 0.08), rgba(56, 189, 248, 0.05));
+    --logo-box-from: light-dark(#ffffff, rgba(255, 255, 255, 0.1));
+    --logo-box-to: light-dark(#f1f5f9, rgba(255, 255, 255, 0.02));
+    --logo-box-border: light-dark(#cbd5e1, rgba(255, 255, 255, 0.15));
+    --orb-top-1: light-dark(rgba(14, 165, 233, 0.14), rgba(14, 165, 233, 0.12));
+    --orb-top-2: light-dark(rgba(99, 102, 241, 0.07), rgba(79, 70, 229, 0.06));
+    --orb-left: light-dark(rgba(16, 185, 129, 0.07), rgba(16, 185, 129, 0.04));
+    --orb-right: light-dark(rgba(99, 102, 241, 0.08), rgba(99, 102, 241, 0.05));
+    --spotlight-1: light-dark(rgba(14, 165, 233, 0.09), rgba(14, 165, 233, 0.07));
+    --spotlight-2: light-dark(rgba(99, 102, 241, 0.06), rgba(99, 102, 241, 0.05));
+    --modal-backdrop: light-dark(rgba(15, 23, 42, 0.55), rgba(0, 0, 0, 0.8));
+    --selection-bg: light-dark(#cffafe, #083344);
+    --selection-text: light-dark(#0e7490, #a5f3fc);
+    --scrollbar-track: light-dark(#f1f5f9, #0b0f17);
+    --scrollbar-thumb: light-dark(#64748b, #52637a);
+    --scrollbar-thumb-hover: light-dark(#475569, #64748b);
+
+    accent-color: var(--accent-cyan);
+    scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
 }
-::-webkit-scrollbar-track {
-    background: #0b0f17;
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+    color-scheme: dark;
 }
-::-webkit-scrollbar-thumb {
-    background: #232c3d;
-    border-radius: 3px;
+
+:root:has(> head > meta[name="color-scheme"][content="light"]) {
+    color-scheme: light;
 }
-::-webkit-scrollbar-thumb:hover {
-    background: #38455e;
+
+::selection {
+    background-color: var(--selection-bg);
+    color: var(--selection-text);
+}
+
+/* Legacy scrollbar fallback */
+@supports not (scrollbar-color: auto) {
+    ::-webkit-scrollbar {
+        width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+        background: var(--scrollbar-track);
+    }
+    ::-webkit-scrollbar-thumb {
+        background: var(--scrollbar-thumb);
+        border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+        background: var(--scrollbar-thumb-hover);
+    }
+}
+
+/* Sticky Navigation Header */
+.site-header {
+    background-color: var(--bg-header);
+    border-bottom: 1px solid var(--border-header);
+}
+
+/* Brand Monogram Box */
+.logo-mark {
+    background-image: linear-gradient(to bottom right, var(--logo-box-from), var(--logo-box-to));
+    border: 1px solid var(--logo-box-border);
+}
+
+.group:hover .logo-mark {
+    border-color: rgba(56, 189, 248, 0.5);
+    box-shadow: 0 0 12px rgba(56, 189, 248, 0.25);
+}
+
+/* Ambient Lighting Layers */
+.ambient-spotlight {
+    background-image: linear-gradient(to right, var(--spotlight-1), var(--spotlight-2), transparent);
+}
+
+.ambient-orb-top {
+    background-image: linear-gradient(to bottom, var(--orb-top-1), var(--orb-top-2), transparent);
+}
+
+.ambient-orb-left {
+    background-color: var(--orb-left);
+}
+
+.ambient-orb-right {
+    background-color: var(--orb-right);
 }
 
 /* Modern Engineering Grid with Fade Mask */
 .tech-grid {
     background-size: 40px 40px;
-    background-image: 
-        linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+    background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
     mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 60%, transparent 100%);
     -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 60%, transparent 100%);
 }
 
 /* Glassmorphism Card Style */
 .glass-panel {
-    background: rgba(16, 22, 34, 0.65);
+    background-color: var(--glass-bg);
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    border: 1px solid var(--glass-border);
+    box-shadow: 0 4px 24px -12px var(--glass-shadow);
+    transition: border-color 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+                box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+                background-color 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .glass-panel:hover {
-    border-color: rgba(255, 255, 255, 0.2);
-    box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5), 0 0 20px 0 rgba(56, 189, 248, 0.05);
+    border-color: var(--glass-border-hover);
+    box-shadow: 0 10px 30px -10px var(--glass-shadow-hover), 0 0 20px 0 var(--glass-glow-hover);
+}
+
+/* Project Filter Buttons */
+.filter-btn {
+    background-color: var(--surface-subtle);
+    border: 1px solid var(--border-subtle);
+    color: var(--text-muted);
+}
+
+.filter-btn:hover {
+    color: var(--text-primary);
+    border-color: var(--border-hover);
+}
+
+.filter-btn.active {
+    background-color: var(--btn-primary-bg);
+    border-color: var(--btn-primary-bg);
+    color: var(--btn-primary-text);
+}
+
+/* Accent Badges */
+.badge-sky {
+    background-color: var(--accent-sky-bg);
+    color: var(--accent-sky-soft);
+    border: 1px solid var(--accent-sky-border);
+}
+
+.badge-emerald {
+    background-color: var(--accent-emerald-bg);
+    color: var(--accent-emerald-soft);
+    border: 1px solid var(--accent-emerald-border);
+}
+
+.badge-indigo {
+    background-color: var(--accent-indigo-bg);
+    color: var(--accent-indigo-soft);
+    border: 1px solid var(--accent-indigo-border);
+}
+
+#modal-body code {
+    color: var(--text-primary);
+}
+
+/* Theme Toggle Icon Branching (no JS required) */
+.theme-only-light {
+    display: inline-flex;
+}
+
+.theme-only-dark {
+    display: none;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-only-dark {
+        display: inline-flex;
+    }
+
+    :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-only-light {
+        display: none;
+    }
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-only-dark {
+    display: inline-flex;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-only-light {
+    display: none;
 }

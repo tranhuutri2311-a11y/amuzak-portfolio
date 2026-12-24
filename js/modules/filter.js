@@ -7,13 +7,9 @@
         const buttons = document.querySelectorAll('.filter-btn');
 
         buttons.forEach(btn => {
-            if (btn.dataset.category === category) {
-                btn.classList.add('bg-white', 'text-black');
-                btn.classList.remove('bg-surfaceMuted', 'text-textMuted');
-            } else {
-                btn.classList.remove('bg-white', 'text-black');
-                btn.classList.add('bg-surfaceMuted', 'text-textMuted');
-            }
+            const isActive = btn.dataset.category === category;
+            btn.classList.toggle('active', isActive);
+            btn.setAttribute('aria-pressed', String(isActive));
         });
 
         items.forEach(item => {

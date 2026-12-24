@@ -27,7 +27,7 @@
             bodyEl.innerHTML = `
                 <div class="space-y-2">
                     ${visualHtml}
-                    ${data.imageCaption ? `<div class="p-2 text-[11px] font-mono text-neutral-400 bg-surfaceMuted/60 border border-surfaceBorder rounded-lg text-center flex items-center justify-center gap-1.5"><i data-lucide="eye" class="w-3.5 h-3.5"></i> ${data.imageCaption}</div>` : ''}
+                    ${data.imageCaption ? `<div class="p-2 text-[11px] font-mono text-textMuted bg-surfaceMuted border border-surfaceBorder rounded-lg text-center flex items-center justify-center gap-1.5"><i data-lucide="eye" class="w-3.5 h-3.5"></i> ${data.imageCaption}</div>` : ''}
                 </div>
                 <div class="space-y-4 pt-2">${data.content}</div>
             `;
