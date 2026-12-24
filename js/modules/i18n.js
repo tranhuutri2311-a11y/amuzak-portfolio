@@ -20,11 +20,21 @@
             indicator.innerText = lang.toUpperCase();
         }
 
+        document.documentElement.lang = lang;
+
         // Update all elements with data-i18n attribute
         document.querySelectorAll('[data-i18n]').forEach(el => {
             const key = el.getAttribute('data-i18n');
             if (data[lang] && data[lang][key]) {
                 el.innerHTML = data[lang][key];
+            }
+        });
+
+        // Update placeholders with data-i18n-placeholder attribute
+        document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+            const key = el.getAttribute('data-i18n-placeholder');
+            if (data[lang] && data[lang][key]) {
+                el.setAttribute('placeholder', data[lang][key]);
             }
         });
 

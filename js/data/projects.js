@@ -43,61 +43,61 @@ const projectVisuals = {
 const projectModalContent = {
     en: {
         project1: {
-            tag: "HUYHOANGJSC ENTERPRISE ARCHITECTURE",
-            title: "Huyhoangjsc Enterprise Platform (HRM & Real-time Chat)",
+            tag: "HUYHOANGJSC ENTERPRISE PLATFORM",
+            title: "Huyhoangjsc Enterprise Platform (HRM & Internal Chat)",
             visualKey: "project1",
-            imageCaption: "Huyhoangjsc Live Corporate & Enterprise Web System",
+            imageCaption: "Huyhoangjsc Live Internal Operations Platform",
             content: `
-                <p><strong>Business Context:</strong> Enterprise-grade digital workflow platform powering <a href="https://home.huyhoangjsc.com" target="_blank" rel="noopener noreferrer" class="text-textPrimary underline decoration-surfaceBorder hover:text-accentSky">Huyhoangjsc</a>. The infrastructure cleanly segregates two contradictory workload profiles: computationally heavy batch processing (HRM) and ultra-low latency event loops (Chat).</p>
+                <p><strong>Overview:</strong> An internal operations platform built for <a href="https://home.huyhoangjsc.com" target="_blank" rel="noopener noreferrer" class="text-textPrimary underline decoration-surfaceBorder hover:text-accentSky">Huyhoangjsc</a>. The system separates heavy HR data processing from instant team messaging so employees experience fast responses on both.</p>
                 <div class="p-3 rounded-lg bg-surfaceMuted border border-surfaceBorder space-y-2">
-                    <div class="text-xs font-mono text-textPrimary font-semibold">1. Human Resource Management Engine (HRM)</div>
+                    <div class="text-xs font-mono text-textPrimary font-semibold">1. HR & Payroll Module (HRM)</div>
                     <p class="text-xs text-textSecondary leading-relaxed">
-                        Manages shift tracking, payroll computation, attendance logs, and multi-tenant reporting. Heavy batch execution is delegated to distributed <code>BullMQ + Redis</code> worker queues, ensuring zero latency blockage on main HTTP threads. Critical payroll ledgers adhere to strict ACID transactions inside <code>PostgreSQL</code>.
+                        Handles attendance tracking, payroll calculation, shift schedules, and summary reports. Heavy batch jobs run in the background through <code>BullMQ + Redis</code> queues so the web interface never stalls, while payroll and contract records are stored accurately in <code>PostgreSQL</code>.
                     </p>
                 </div>
                 <div class="p-3 rounded-lg bg-surfaceMuted border border-surfaceBorder space-y-2">
-                    <div class="text-xs font-mono text-textPrimary font-semibold">2. Real-time Enterprise Chat Service</div>
+                    <div class="text-xs font-mono text-textPrimary font-semibold">2. Real-time Internal Chat</div>
                     <p class="text-xs text-textSecondary leading-relaxed">
-                        Provides bidirectional <code>WebSocket</code> communication channels for inter-departmental instant messaging and live online presence. Message schemas and conversation timelines are indexed in <code>MongoDB</code> for ultra-fast time-series reading and writing.
+                        Connects teams across departments with instant messaging and live online status via <code>WebSocket</code>. Conversation history is stored in <code>MongoDB</code> for fast search and smooth scrolling.
                     </p>
                 </div>
                 <p class="text-xs text-textMuted">
-                    <strong>Media & Asset Distribution:</strong> Employee contracts (HRM) and multimedia attachments (Chat) are transferred directly through secure <code>AWS S3 Pre-signed URLs</code>, bypassing web server proxies and optimizing bandwidth efficiency.
+                    <strong>File & Media Uploads:</strong> Contracts and chat attachments upload directly to cloud storage using secure <code>AWS S3 Pre-signed URLs</code>, keeping transfers fast without overloading the main server.
                 </p>
             `
         },
         project2: {
-            tag: "FINTECH & MOBILE-BACKEND INTEGRATION",
-            title: "MoneyMate — Automatic Bank Transaction Tracker via OS Push Alerts",
+            tag: "PERSONAL FINANCE APP",
+            title: "MoneyMate — Automatic Bank Expense Tracker",
             visualKey: "project2",
-            imageCaption: "MoneyMate Official Interface & Android Companion Live Deployment",
+            imageCaption: "MoneyMate Web Dashboard & Android Companion App",
             content: `
-                <p><strong>Context & Solved Problem:</strong> Conventional financial trackers fail because users tire of manual data logging. MoneyMate automates 100% of income/expense tracking by intercepting banking balance mutations directly from Android OS notification listeners. Live platform showcase: <a href="https://moneymate.hostless.site/about" target="_blank" rel="noopener noreferrer" class="text-textPrimary underline decoration-surfaceBorder hover:text-accentSky">moneymate.hostless.site/about</a>.</p>
+                <p><strong>Problem Solved:</strong> Most people stop using expense trackers because typing every transaction by hand takes too much time. MoneyMate automates tracking by reading bank balance alerts on Android and recording transactions in real time. Live showcase: <a href="https://moneymate.hostless.site/about" target="_blank" rel="noopener noreferrer" class="text-textPrimary underline decoration-surfaceBorder hover:text-accentSky">moneymate.hostless.site/about</a>.</p>
                 <div class="p-3 rounded-lg bg-surfaceMuted border border-surfaceBorder space-y-2">
-                    <div class="text-xs font-mono text-textPrimary font-semibold">Core Engineering & Capabilities:</div>
+                    <div class="text-xs font-mono text-textPrimary font-semibold">Key Features & Implementation:</div>
                     <ul class="list-disc list-inside space-y-1.5 text-xs text-textSecondary">
-                        <li><strong>Android Native Background Daemon:</strong> Persistent <code>NotificationListenerService</code> operating 24/7 (Doze-resistant) to parse push alerts from major Vietnamese banks (VCB, TCB, MB, ACB, ShopeePay...).</li>
-                        <li><strong>On-Device Regex Extraction:</strong> Client-side text parsing for amounts (+/-), timestamps, and accounts to safeguard privacy before transmitting to servers.</li>
-                        <li><strong>Spring Boot & PostgreSQL Backend:</strong> Secure REST endpoints featuring idempotency tokens to prevent duplicate mutations, paired with automatic expense categorization.</li>
-                        <li><strong>React Dashboard:</strong> Responsive financial health suite with real-time Net Worth visualizations, ledger history, and monthly spending insights.</li>
+                        <li><strong>24/7 Android Background Service:</strong> Uses <code>NotificationListenerService</code> to keep listening reliably (even when the phone is locked) for alerts from major Vietnamese banks (VCB, TCB, MB, ACB, ShopeePay, etc.).</li>
+                        <li><strong>On-Device Parsing:</strong> Extracts amount (+/-), timestamp, account, and note right on the phone to protect user privacy before syncing.</li>
+                        <li><strong>Spring Boot & PostgreSQL Backend:</strong> Secured REST API with duplicate-transaction protection and automatic expense categorization.</li>
+                        <li><strong>React Dashboard:</strong> Clean overview of total balance, monthly income vs. spending, and full transaction history.</li>
                     </ul>
                 </div>
             `
         },
         project3: {
-            tag: "HIGH-PERFORMANCE CLIENT DELIVERY",
-            title: "Viphenix Global Technical Solutions Corporate Portal",
+            tag: "CLIENT WEBSITE DELIVERY",
+            title: "Viphenix Global Technical Solutions — Corporate Website",
             visualKey: "project3",
-            imageCaption: "Viphenix Global Technical Solutions International Portal",
+            imageCaption: "Viphenix Global Technical Solutions International Website",
             content: `
-                <p><strong>Business Context:</strong> Official portal for <a href="https://viphenix-tech.com" target="_blank" rel="noopener noreferrer" class="text-textPrimary underline decoration-surfaceBorder hover:text-accentSky">Viphenix Global Technical Solutions Ltd. (viphenix-tech.com)</a> — specialized in technical consulting for energy optimization (gasification, CO₂ reduction) and cross-border trade facilitation (China-Qatar, Italy-Vietnam, England-Vietnam).</p>
+                <p><strong>Overview:</strong> Official website for <a href="https://viphenix-tech.com" target="_blank" rel="noopener noreferrer" class="text-textPrimary underline decoration-surfaceBorder hover:text-accentSky">Viphenix Global Technical Solutions Ltd. (viphenix-tech.com)</a> — an international energy consulting and cross-border trade company connecting partners across China, Qatar, Italy, England, and Vietnam.</p>
                 <div class="p-3 rounded-lg bg-surfaceMuted border border-surfaceBorder space-y-2">
-                    <div class="text-xs font-mono text-textPrimary font-semibold">Architecture & Performance Highlights:</div>
+                    <div class="text-xs font-mono text-textPrimary font-semibold">Key Highlights:</div>
                     <ul class="list-disc list-inside space-y-1.5 text-xs text-textSecondary">
-                        <li><strong>Static Architecture via Astro:</strong> Zero runtime JavaScript payload by default, producing instant page loads and perfect Core Web Vitals (FCP < 0.4s).</li>
-                        <li><strong>Lightweight i18n Engine:</strong> Hand-crafted Vanilla JS internationalization module offering seamless multi-language navigation without bundle bloat.</li>
-                        <li><strong>Technical SEO Foundation:</strong> Rigorous structured data implementation with <code>JSON-LD Schema (Organization, Services)</code>, automated XML sitemaps, and OpenGraph metadata.</li>
-                        <li><strong>Automated Netlify CI/CD:</strong> Git-triggered build pipelines distributed across worldwide CDN edge servers for global reliability.</li>
+                        <li><strong>Fast Static Pages with Astro:</strong> Ships lightweight HTML with minimal JavaScript, reaching 98/100 on Google PageSpeed and fast first paint (FCP &lt; 0.4s).</li>
+                        <li><strong>Lightweight Multi-Language Switcher:</strong> Built in plain JavaScript for instant language switching without adding heavy library weight.</li>
+                        <li><strong>Search-Ready SEO:</strong> Configured structured company data (<code>JSON-LD</code>), canonical URLs, automatic XML sitemaps, and social-share previews.</li>
+                        <li><strong>Automated Global Hosting:</strong> Deployed via <code>Netlify CI/CD</code> and global CDN servers so visitors worldwide experience fast, reliable loading.</li>
                     </ul>
                 </div>
             `
@@ -105,61 +105,61 @@ const projectModalContent = {
     },
     vi: {
         project1: {
-            tag: "KIẾN TRÚC DOANH NGHIỆP HUYHOANGJSC",
-            title: "Huyhoangjsc Enterprise Platform (HRM & Real-time Chat)",
+            tag: "HỆ THỐNG DOANH NGHIỆP HUYHOANGJSC",
+            title: "Hệ thống Doanh nghiệp Huyhoangjsc (Nhân sự & Chat nội bộ)",
             visualKey: "project1",
-            imageCaption: "Hệ thống Quản trị Doanh nghiệp Trực tiếp Huyhoangjsc",
+            imageCaption: "Hệ thống Quản trị Nội bộ Huyhoangjsc đang vận hành thực tế",
             content: `
-                <p><strong>Nghiệp vụ & Bối cảnh:</strong> Hệ sinh thái giải pháp số hóa quản trị cho <a href="https://home.huyhoangjsc.com" target="_blank" rel="noopener noreferrer" class="text-textPrimary underline decoration-surfaceBorder hover:text-accentSky">Huyhoangjsc</a>. Nền tảng phân tách thành hai phân hệ chuyên biệt để đáp ứng đồng thời 2 bài toán tải ngược nhau: một bên cần xử lý dữ liệu nặng và tính toán phức tạp (HRM), một bên đòi hỏi độ trễ cực thấp (Chat).</p>
+                <p><strong>Tổng quan:</strong> Nền tảng vận hành nội bộ cho <a href="https://home.huyhoangjsc.com" target="_blank" rel="noopener noreferrer" class="text-textPrimary underline decoration-surfaceBorder hover:text-accentSky">Huyhoangjsc</a>. Hệ thống tách riêng hai mảng — xử lý số liệu nhân sự nặng (HRM) và nhắn tin tức thời (Chat) — để cả hai hoạt động mượt mà mà không làm chậm lẫn nhau.</p>
                 <div class="p-3 rounded-lg bg-surfaceMuted border border-surfaceBorder space-y-2">
-                    <div class="text-xs font-mono text-textPrimary font-semibold">1. Phân hệ Quản trị Nhân sự (HRM Module)</div>
+                    <div class="text-xs font-mono text-textPrimary font-semibold">1. Phân hệ Quản trị Nhân sự (HRM)</div>
                     <p class="text-xs text-textSecondary leading-relaxed">
-                        Xử lý các nghiệp vụ tính công, chấm ca, chốt lương và kết xuất báo cáo tổng hợp. Toàn bộ logic nặng được đẩy vào hàng đợi <code>BullMQ + Redis</code> để thực thi ngầm qua Worker, trả quyền phản hồi lập tức cho giao diện người dùng. Dữ liệu bảng lương và hợp đồng được lưu trữ nghiêm ngặt trong <code>PostgreSQL</code> với chuẩn ACID.
+                        Hỗ trợ chấm công, xếp ca, tính lương và xuất báo cáo tổng hợp. Các tác vụ nặng được chuyển chạy ngầm qua hàng đợi <code>BullMQ + Redis</code> để giao diện không bị đơ/chậm. Dữ liệu bảng lương và hợp đồng được lưu trữ chính xác, an toàn trên <code>PostgreSQL</code>.
                     </p>
                 </div>
                 <div class="p-3 rounded-lg bg-surfaceMuted border border-surfaceBorder space-y-2">
-                    <div class="text-xs font-mono text-textPrimary font-semibold">2. Phân hệ Trò chuyện Thời gian thực (Chat Module)</div>
+                    <div class="text-xs font-mono text-textPrimary font-semibold">2. Phân hệ Chat nội bộ thời gian thực</div>
                     <p class="text-xs text-textSecondary leading-relaxed">
-                        Cung cấp kết nối <code>WebSocket</code> hai chiều cho phép nhân viên trao đổi tin nhắn phòng ban tức thì, đồng bộ trạng thái trực tuyến. Lưu trữ lược đồ tin nhắn, hội thoại dạng tài liệu động trong <code>MongoDB</code> nhằm tối ưu hóa tốc độ ghi/đọc theo chuỗi thời gian.
+                        Kết nối nhân sự các phòng ban bằng tin nhắn tức thời và trạng thái trực tuyến qua <code>WebSocket</code>. Lịch sử hội thoại được lưu trên <code>MongoDB</code> giúp tìm kiếm và tải tin nhắn nhanh chóng.
                     </p>
                 </div>
                 <p class="text-xs text-textMuted">
-                    <strong>Tài nguyên & Media:</strong> Toàn bộ hợp đồng số hóa (HRM) và hình ảnh, file đính kèm trong hội thoại (Chat) được truyền tải trực tiếp qua <code>AWS S3 Pre-signed URLs</code>, loại bỏ hoàn toàn tải trung chuyển qua máy chủ backend.
+                    <strong>Tải tài liệu & hình ảnh:</strong> Hợp đồng và tệp đính kèm được tải thẳng lên kho lưu trữ đám mây qua <code>AWS S3 Pre-signed URLs</code>, giúp thao tác nhanh và giảm tải cho máy chủ chính.
                 </p>
             `
         },
         project2: {
-            tag: "FINTECH & TÍCH HỢP HỆ THỐNG DI ĐỘNG",
-            title: "MoneyMate — Theo dõi biến động số dư ngân hàng qua thông báo hệ điều hành",
+            tag: "ỨNG DỤNG TÀI CHÍNH CÁ NHÂN",
+            title: "MoneyMate — Tự động ghi chép thu chi từ thông báo ngân hàng",
             visualKey: "project2",
-            imageCaption: "Giao diện MoneyMate và Ứng dụng Android Companion Hoạt động Thực tế",
+            imageCaption: "Giao diện Web MoneyMate và ứng dụng Android đồng hành",
             content: `
-                <p><strong>Bối cảnh & Vấn đề giải quyết:</strong> Các ứng dụng quản lý tài chính cá nhân thường thất bại vì người dùng lười nhập tay thủ công. MoneyMate tự động hóa 100% dòng tiền bằng cách thu thập biến động số dư theo thời gian thực trực tiếp từ hệ thống thông báo của Android. Cổng giới thiệu & triển khai: <a href="https://moneymate.hostless.site/about" target="_blank" rel="noopener noreferrer" class="text-textPrimary underline decoration-surfaceBorder hover:text-accentSky">moneymate.hostless.site/about</a>.</p>
+                <p><strong>Vấn đề giải quyết:</strong> Nhiều ứng dụng quản lý chi tiêu ít được duy trì vì tốn thời gian ghi chép thủ công. MoneyMate tự động đọc thông báo biến động số dư trên Android và cập nhật thu chi theo thời gian thực. Xem giới thiệu tại: <a href="https://moneymate.hostless.site/about" target="_blank" rel="noopener noreferrer" class="text-textPrimary underline decoration-surfaceBorder hover:text-accentSky">moneymate.hostless.site/about</a>.</p>
                 <div class="p-3 rounded-lg bg-surfaceMuted border border-surfaceBorder space-y-2">
-                    <div class="text-xs font-mono text-textPrimary font-semibold">Kỹ thuật Cốt lõi & Tính năng độc đáo:</div>
+                    <div class="text-xs font-mono text-textPrimary font-semibold">Tính năng & Kỹ thuật chính:</div>
                     <ul class="list-disc list-inside space-y-1.5 text-xs text-textSecondary">
-                        <li><strong>Android Native Background Daemon:</strong> Sử dụng <code>NotificationListenerService</code> chạy thường trực 24/7 (kháng Doze mode) để đón nhận thông báo từ các ứng dụng ngân hàng tại Việt Nam (VCB, TCB, MB, ACB, ShopeePay...).</li>
-                        <li><strong>Offline Regex Engine:</strong> Thuật toán bóc tách cú pháp tin nhắn ngay tại thiết bị để lấy: số tiền (+/-), thời gian, tài khoản nguồn và nội dung giao dịch nhằm bảo vệ quyền riêng tư người dùng.</li>
-                        <li><strong>Spring Boot & PostgreSQL Backend:</strong> API bảo mật xử lý giao dịch kép, chống ghi trùng (idempotency key), hỗ trợ báo cáo phân loại danh mục tự động.</li>
-                        <li><strong>React Dashboard:</strong> Giao diện tổng quan Net Worth, biểu đồ thu chi và danh sách biến động trực quan.</li>
+                        <li><strong>Dịch vụ nền Android 24/7:</strong> Dùng <code>NotificationListenerService</code> hoạt động ổn định cả khi khóa màn hình để nhận thông báo từ các ngân hàng/ví phổ biến tại Việt Nam (VCB, TCB, MB, ACB, ShopeePay...).</li>
+                        <li><strong>Bóc tách thông tin ngay trên máy:</strong> Trích xuất số tiền (+/-), thời gian, tài khoản và nội dung giao dịch ngay tại điện thoại để bảo mật trước khi đồng bộ.</li>
+                        <li><strong>Máy chủ Spring Boot & PostgreSQL:</strong> API bảo mật, chống ghi trùng giao dịch và tự động phân loại danh mục chi tiêu.</li>
+                        <li><strong>Bảng điều khiển React:</strong> Hiển thị trực quan tổng tài sản, biểu đồ thu chi theo tháng và lịch sử giao dịch.</li>
                     </ul>
                 </div>
             `
         },
         project3: {
-            tag: "BÀN GIAO SẢN PHẨM HIỆU NĂNG CAO",
-            title: "Viphenix Global Technical Solutions — Cổng thông tin Quốc tế Tốc độ cao",
+            tag: "DỰ ÁN WEBSITE KHÁCH HÀNG",
+            title: "Viphenix Global Technical Solutions — Website Doanh nghiệp Quốc tế",
             visualKey: "project3",
-            imageCaption: "Giao diện Cổng thông tin Quốc tế Viphenix Global Technical Solutions",
+            imageCaption: "Giao diện website quốc tế Viphenix Global Technical Solutions",
             content: `
-                <p><strong>Nghiệp vụ & Bối cảnh:</strong> Cổng thông tin đại diện chính thức cho <a href="https://viphenix-tech.com" target="_blank" rel="noopener noreferrer" class="text-textPrimary underline decoration-surfaceBorder hover:text-accentSky">Viphenix Global Technical Solutions Ltd. (viphenix-tech.com)</a> — đơn vị tư vấn kỹ thuật năng lượng (khí hóa sinh khối, tối ưu hóa phát thải CO₂) và xúc tiến thương mại quốc tế (China - Qatar, Italy - Vietnam, England - Vietnam).</p>
+                <p><strong>Tổng quan:</strong> Website chính thức của <a href="https://viphenix-tech.com" target="_blank" rel="noopener noreferrer" class="text-textPrimary underline decoration-surfaceBorder hover:text-accentSky">Viphenix Global Technical Solutions Ltd. (viphenix-tech.com)</a> — đơn vị tư vấn kỹ thuật năng lượng và kết nối thương mại quốc tế giữa Trung Quốc, Qatar, Ý, Anh và Việt Nam.</p>
                 <div class="p-3 rounded-lg bg-surfaceMuted border border-surfaceBorder space-y-2">
-                    <div class="text-xs font-mono text-textPrimary font-semibold">Điểm nhấn Kiến trúc & Hiệu năng:</div>
+                    <div class="text-xs font-mono text-textPrimary font-semibold">Điểm nổi bật:</div>
                     <ul class="list-disc list-inside space-y-1.5 text-xs text-textSecondary">
-                        <li><strong>Static Engine với Astro:</strong> Lựa chọn kiến trúc tĩnh giúp tối thiểu dung lượng JavaScript gửi tới trình duyệt, đạt điểm Core Web Vitals tuyệt đối và thời gian phản hồi First Contentful Paint < 0.4s.</li>
-                        <li><strong>i18n Tối giản:</strong> Cơ chế đa ngôn ngữ chạy mượt bằng JavaScript thuần (Vanilla JS), không gây phình dung lượng bundle (zero heavy framework overhead).</li>
-                        <li><strong>Technical SEO Hoàn chỉnh:</strong> Cấu hình đầy đủ lược đồ ngữ nghĩa <code>JSON-LD Schema (Organization, Service)</code>, thẻ canonical, sitemap.xml tự động cập nhật giúp tối ưu thứ hạng hiển thị đối tác trên Google.</li>
-                        <li><strong>Netlify CI/CD:</strong> Tự động hóa kiểm thử và phát hành trang qua quy trình build Netlify, tận dụng mạng lưới CDN toàn cầu phục vụ khách hàng đa quốc gia.</li>
+                        <li><strong>Tải trang cực nhanh với Astro:</strong> Trang web xuất dạng HTML gọn nhẹ, tối thiểu mã chạy nền, đạt điểm Google PageSpeed 98/100 (FCP &lt; 0.4s).</li>
+                        <li><strong>Chuyển ngôn ngữ mượt & nhẹ:</strong> Tự xây dựng bằng JavaScript thuần, đổi ngôn ngữ tức thì mà không làm nặng website.</li>
+                        <li><strong>Tối ưu tìm kiếm (SEO):</strong> Thiết lập dữ liệu có cấu trúc <code>JSON-LD</code>, thẻ canonical, sitemap tự động và ảnh xem trước đẹp khi chia sẻ mạng xã hội.</li>
+                        <li><strong>Triển khai tự động toàn cầu:</strong> Tự động cập nhật qua <code>Netlify CI/CD</code> và phân phối qua CDN toàn cầu giúp tốc độ truy cập ổn định ở nhiều quốc gia.</li>
                     </ul>
                 </div>
             `

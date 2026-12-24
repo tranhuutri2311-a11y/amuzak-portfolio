@@ -21,7 +21,8 @@
         if (tagEl) tagEl.innerText = data.tag;
         if (titleEl) titleEl.innerText = data.title;
         
-        const visualHtml = (visualDict && visualDict[data.visualKey]) || '';
+        const rawVisual = (visualDict && visualDict[data.visualKey]) || '';
+        const visualHtml = lang === 'vi' ? rawVisual.replace('View Full Image', 'Xem ảnh đầy đủ') : rawVisual;
 
         if (bodyEl) {
             bodyEl.innerHTML = `
